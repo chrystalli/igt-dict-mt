@@ -1,0 +1,32 @@
+phase: 2a
+title: gloss components
+defaults: {}
+grids:
+- name: p2_components
+  languages: [akan, hausa, warlpiri, japhug]
+  conditions: [c2_lexical, c4_gloss_only, c5_grammar_only]
+  seeds: [1, 2, 3]
+- name: p2_placeholder_control
+  languages: [akan, hausa, warlpiri]
+  conditions: [c6_placeholders]
+  seeds: [1, 2, 3]
+- name: tuned_components
+  languages: [warlpiri, japhug]
+  conditions: [c2_lexical, c4_gloss_only, c5_grammar_only]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    eval_at_start: false
+    validation_eval_epochs: [5, 10, 15, -1]
+    test_eval_epochs: [-1]
+- name: tuned_placeholder
+  languages: [warlpiri]
+  conditions: [c6_placeholders]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    eval_at_start: false
+    validation_eval_epochs: [5, 10, 15, -1]
+    test_eval_epochs: [-1]

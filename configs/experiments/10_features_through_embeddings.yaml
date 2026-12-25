@@ -1,0 +1,191 @@
+phase: '10'
+title: features through embeddings
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+  num_train_epochs: 20
+grids:
+- name: p6_rates_japhug
+  languages: [japhug]
+  conditions: [e7_dict_stems, e25_gloss]
+  seeds: [1]
+  sweep:
+    feature_learning_rate: [0.0001, 0.001, 0.01]
+  per_condition:
+    e7_dict_stems: {learning_rate: 0.0003}
+    e25_gloss: {learning_rate: 0.0003}
+- name: p6_rates_kalamang_from
+  languages: [kalamang]
+  conditions: [er11_english_pub_r7]
+  seeds: [1]
+  sweep:
+    feature_learning_rate: [0.0001, 0.001, 0.01]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_condition:
+    er11_english_pub_r7: {learning_rate: 0.001}
+- name: p6_rates_kalamang_to
+  languages: [kalamang]
+  conditions: [e11_pub_c7_stems]
+  seeds: [1]
+  sweep:
+    feature_learning_rate: [0.0001, 0.001, 0.01]
+  per_condition:
+    e11_pub_c7_stems: {learning_rate: 0.0003}
+- name: p6_rates_warlpiri
+  languages: [warlpiri]
+  conditions: [e7_dict_stems, e25_gloss]
+  seeds: [1]
+  sweep:
+    feature_learning_rate: [0.0001, 0.001, 0.01]
+  per_condition:
+    e7_dict_stems: {learning_rate: 0.0003}
+    e25_gloss: {learning_rate: 0.0003}
+- name: p6_embed_japhug_s1
+  languages: [japhug]
+  conditions: [e2_gold_stems, e5_labels, e25_gloss, e7_dict_stems]
+  seeds: [1]
+  overrides: {feature_learning_rate: 0.0001}
+  per_condition:
+    e2_gold_stems: {learning_rate: 0.0003}
+    e5_labels: {learning_rate: 0.0003}
+    e25_gloss: {learning_rate: 0.0003}
+    e7_dict_stems: {learning_rate: 0.0003}
+- name: p6_embed_japhug_s2
+  languages: [japhug]
+  conditions: [e2_gold_stems, e5_labels, e25_gloss, e7_dict_stems]
+  seeds: [2]
+  overrides: {feature_learning_rate: 0.0001}
+  per_condition:
+    e2_gold_stems: {learning_rate: 0.0003}
+    e5_labels: {learning_rate: 0.0003}
+    e25_gloss: {learning_rate: 0.0003}
+    e7_dict_stems: {learning_rate: 0.0003}
+- name: p6_embed_japhug_s3
+  languages: [japhug]
+  conditions: [e2_gold_stems, e5_labels, e25_gloss, e7_dict_stems]
+  seeds: [3]
+  overrides: {feature_learning_rate: 0.0001}
+  per_condition:
+    e2_gold_stems: {learning_rate: 0.0003}
+    e5_labels: {learning_rate: 0.0003}
+    e25_gloss: {learning_rate: 0.0003}
+    e7_dict_stems: {learning_rate: 0.0003}
+- name: p6_embed_warlpiri
+  languages: [warlpiri]
+  conditions: [e2_gold_stems, e5_labels, e25_gloss, e7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {feature_learning_rate: 0.01}
+  per_condition:
+    e2_gold_stems: {learning_rate: 0.0003}
+    e5_labels: {learning_rate: 0.0003}
+    e25_gloss: {learning_rate: 0.0003}
+    e7_dict_stems: {learning_rate: 0.0003}
+- name: p6_from_embed_japhug
+  languages: [japhug]
+  conditions: [er7_english_dict]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true, feature_learning_rate: 0.0001}
+  per_condition:
+    er7_english_dict: {learning_rate: 0.0003}
+- name: p6_from_embed_warlpiri
+  languages: [warlpiri]
+  conditions: [er7_english_dict]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, feature_learning_rate: 0.01}
+  per_condition:
+    er7_english_dict: {learning_rate: 0.001}
+- name: p6_from_inline_japhug
+  languages: [japhug]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r7_english_dict: {learning_rate: 0.001}
+- name: p6_from_inline_warlpiri
+  languages: [warlpiri]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r7_english_dict: {learning_rate: 0.001}
+- name: p6_inline_japhug_s1
+  languages: [japhug]
+  conditions: [c0_text, c2_lexical, c3_full_igt, c5_grammar_only, c7_dict_stems, e0_words]
+  seeds: [1]
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c2_lexical: {learning_rate: 0.0003}
+    c3_full_igt: {learning_rate: 0.0003}
+    c5_grammar_only: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0003}
+    e0_words: {learning_rate: 0.0003}
+- name: p6_inline_japhug_s2
+  languages: [japhug]
+  conditions: [c0_text, c2_lexical, c3_full_igt, c5_grammar_only, c7_dict_stems, e0_words]
+  seeds: [2]
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c2_lexical: {learning_rate: 0.0003}
+    c3_full_igt: {learning_rate: 0.0003}
+    c5_grammar_only: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0003}
+    e0_words: {learning_rate: 0.0003}
+- name: p6_inline_japhug_s3
+  languages: [japhug]
+  conditions: [c0_text, c2_lexical, c3_full_igt, c5_grammar_only, c7_dict_stems, e0_words]
+  seeds: [3]
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c2_lexical: {learning_rate: 0.0003}
+    c3_full_igt: {learning_rate: 0.0003}
+    c5_grammar_only: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0003}
+    e0_words: {learning_rate: 0.0003}
+- name: p6_inline_warlpiri
+  languages: [warlpiri]
+  conditions: [c0_text, c2_lexical, c3_full_igt, c5_grammar_only, c7_dict_stems, e0_words]
+  seeds: [1, 2, 3]
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c2_lexical: {learning_rate: 0.0003}
+    c3_full_igt: {learning_rate: 0.0003}
+    c5_grammar_only: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0003}
+    e0_words: {learning_rate: 0.0003}
+- name: p6_kalamang_from_embed
+  languages: [kalamang]
+  conditions: [er10_english_pub, er11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, feature_learning_rate: 0.0001}
+  per_condition:
+    er10_english_pub: {learning_rate: 0.001}
+    er11_english_pub_r7: {learning_rate: 0.001}
+- name: p6_kalamang_from_inline
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r10_english_pub: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: p6_kalamang_to_embed
+  languages: [kalamang]
+  conditions: [e10_pub_stems, e11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {feature_learning_rate: 0.001}
+  per_condition:
+    e10_pub_stems: {learning_rate: 0.0003}
+    e11_pub_c7_stems: {learning_rate: 0.0003}
+- name: p6_kalamang_to_inline
+  languages: [kalamang]
+  conditions: [c0_text, c10_pub_stems, c11_pub_c7_stems, e0_words]
+  seeds: [1, 2, 3]
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c10_pub_stems: {learning_rate: 0.0001}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+    e0_words: {learning_rate: 0.0003}

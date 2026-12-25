@@ -1,0 +1,45 @@
+phase: 5c
+title: two glossers combined
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: s_combo_k1_n100_warlpiri
+  languages: [warlpiri]
+  conditions: [c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/k1_n100_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/k1_n100_test_notrans}
+- name: s_combo_k2_n200_warlpiri
+  languages: [warlpiri]
+  conditions: [c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/k2_n200_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/k2_n200_test_notrans}
+- name: s_combo_k3_n100_japhug
+  languages: [japhug]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  per_condition:
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/k3_n100_test_notrans}
+- name: s_combo_k3_n100_warlpiri
+  languages: [warlpiri]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  per_condition:
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/k3_n100_test_notrans}
+- name: s_combo_k3_n200_japhug
+  languages: [japhug]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  per_condition:
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/k3_n200_test_notrans}
+- name: s_combo_k3_n200_warlpiri
+  languages: [warlpiri]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  per_condition:
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/k3_n200_test_notrans}

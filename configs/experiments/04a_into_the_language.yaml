@@ -1,0 +1,13 @@
+phase: 4a
+title: into the language
+defaults: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+grids:
+- name: r1_from_english
+  languages: [warlpiri, japhug]
+  conditions: [r0_english, r3_english_gloss, r7_english_dict]
+  seeds: [1, 2, 3]
+- name: r2_japhug_letters
+  languages: [japhug]
+  conditions: [r0_english, r3_english_gloss, r7_english_dict]
+  seeds: [1, 2, 3]
+  overrides: {char_map: true}

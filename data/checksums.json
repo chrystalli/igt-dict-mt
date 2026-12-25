@@ -1,0 +1,488 @@
+{
+ "aligned_cap800": {
+  "fwe.json.gz": "f8a77673cf1b7c9ee1b46d6e301f85016a117195de2a10876bde3fe6d37c8586",
+  "fwe.trainlinks.json.gz": "7e05f926f62f30807c9fd10e1f901e9f9afa6fb1b45d06c16ee154d49f531e6f",
+  "japhug.json.gz": "af02281569cb11426de27ef2f5746b7fd279463be75e2df31bf5c5e3543ff64a",
+  "japhug.trainlinks.json.gz": "848ec2e2d1794ec47b587ccc7196483159b524adc2b62ecc18cba8d83aed996f",
+  "kalamang.json.gz": "a340fb2e9126aaa29f61b0d6ded00635954b3bcadf73c02fbb30e3903af535e5",
+  "kalamang.trainlinks.json.gz": "d1dac6c734250f2c339e6afff020172cbfb45016778b4d0fe5aaed4f2d49b0a7",
+  "palula.json.gz": "cc038dbd333642aa7aef5d99edcec696f250bd7ca64f0ec2b92423d3240fd6eb",
+  "palula.trainlinks.json.gz": "5ebea4d7b2e375e9d398a781004b038a9e004f5bea462e839c8be4a4a0772363",
+  "sanzhi.json.gz": "682a416e13ee6b5df412f4f6fc7b3321340373b65d0dd5d78f5c68d0f86e7226",
+  "sanzhi.trainlinks.json.gz": "acfed9891e5f2bcffb02854089422258729cbcc5dcbeb62ae347e687230fdbec",
+  "ulwa.json.gz": "9cd86d8f5998c478107820ab1449cbe1e61ffa2dd003ef3164d248f1185aaf6f",
+  "ulwa.trainlinks.json.gz": "4fb48dc1b83205d502c5e9a1ad1b1aa7331f7fb60cc4f046e088f803f6373232",
+  "warlpiri.json.gz": "e47a4645c028be32390d97667bb9e9fb5570cc780a937e42c21e56cd7034d2bf",
+  "warlpiri.trainlinks.json.gz": "922b3f52f66f728324c57c3ee4680631c8373d240cca482288ce986376058b56"
+ },
+ "cap800/fwe": {
+  "train.jsonl.gz": "0c6c28e7d67663bb2f75254b38bd9cffc97550a1bab7946d69d716e17ed3938c",
+  "validation.jsonl.gz": "e087593a0a4a31da33833e21f2df85d19323a5f0f06ea02ef8ee32e76348c938",
+  "test.jsonl.gz": "725fba59245dba968c22e6a9160725668c712380d1d9e9ff1661fa61c51c349d"
+ },
+ "cap800/japhug": {
+  "train.jsonl.gz": "95f6b1f5f6d8717228c14ed05ff903f923d0caf4a17885af71b164021361c6be",
+  "validation.jsonl.gz": "ea297f74d19288e9c80e92f972c8d4e0d557c0b5b88bc4494760fdb1847b65d9",
+  "test.jsonl.gz": "6c32ba72c792b62b9fd2c31b8f7ac4fe0055fc67b35e57cc87beb104bf49d254"
+ },
+ "cap800/kalamang": {
+  "train.jsonl.gz": "c457223880257eaa298478f0625d271a88db774ee3034d320242b1ddb6c6d21d",
+  "validation.jsonl.gz": "ba25c76fefb8ae13f1187a06a3a5b7d0507363b255158e441942645bf6870936",
+  "test.jsonl.gz": "3dd66eaee19059ea3f2c8b9c7bcaac13b11aab37177ec874203f1b5ee573b20a"
+ },
+ "cap800/palula": {
+  "train.jsonl.gz": "c062f118471ab4a77af60919b0301260d86ec52dc3d119a26dba3a7ddae71ae3",
+  "validation.jsonl.gz": "e4357d7fb8e682445f5c8e8bb7b75e3f28f4596ad11d0003dbf67731e5597eab",
+  "test.jsonl.gz": "5ce4881df61694efc5fb1f49a1cb8fc43663ee909214dd307e583c969edd3509"
+ },
+ "cap800/sanzhi": {
+  "train.jsonl.gz": "9c59d7f8753b4115b9f8448639e8beb7226c756e9da9e0359b8c8ed30a6b447d",
+  "validation.jsonl.gz": "bb37a48d87f56140805fde2133915bee76b97ad99d0ec7d4de62c17306f2d3b2",
+  "test.jsonl.gz": "1c2f19d8930389180800b15d8b830aaf46eed402dcebae2fbe0d1401a572b5dc"
+ },
+ "cap800/ulwa": {
+  "train.jsonl.gz": "19f326d0a10e9f332a23fe91f196b57ba475c9f3361cddd66503a841178d53de",
+  "validation.jsonl.gz": "d2a4fc426fb84c4159d8c67ab2dfdf31eaea1b8ab628662cbe1f6be07ea032b8",
+  "test.jsonl.gz": "6cb53968da4f56351ed63c063500342302913a753baab2448044cf6fb5143b38"
+ },
+ "cap800/warlpiri": {
+  "train.jsonl.gz": "7bec86b37f4502497dbbdd5583fff6d1c86b9e09fc9660421d73e8601ca511b4",
+  "validation.jsonl.gz": "deca61652d2ac2f2c76f8f82cb62db70a6b7e2efbbb0dba066661f062e596078",
+  "test.jsonl.gz": "749763d17031bf938cc5d211a0d099e9cc68af3e217e0f813ba95d22b3a9a680"
+ },
+ "cv/kalamang/f1/kalamang": {
+  "train.jsonl.gz": "ca4fba5577249fe856f755151d289e264c9c48cdce72bec0a2631cb4e69a492f",
+  "validation.jsonl.gz": "e94ab64f6c8d88a519c5c7a81200cccba69a88891c867e8c94e415e004f6997f",
+  "test.jsonl.gz": "20bd0c0d29f70bba098df007df082df53c7c272f65bee02bcb87254137fb2671"
+ },
+ "cv/kalamang/f2/kalamang": {
+  "train.jsonl.gz": "7a73c7458d324631cd14ef676f60aa23392d6085754e544ee1a68e120f6dba01",
+  "validation.jsonl.gz": "b9154a47ce6ca58f3f0cd0952fbc93ca94a542b1cece545de361d75370946a3e",
+  "test.jsonl.gz": "69c5797153a47e2e8ee98d40162087a31723626c242eca6cb8d54d2417cef662"
+ },
+ "cv/kalamang/f3/kalamang": {
+  "train.jsonl.gz": "72a1d8534244b21009e0fb0329c42e5206a4c6ee6726911f269b457196aaac98",
+  "validation.jsonl.gz": "678a914e78cbb31f14d8d3dfbe9bbc8e7bbf377ffaaa403c6520c514eb28ae47",
+  "test.jsonl.gz": "d87760fbbd03e3d975e56be6664bda65df8826c672d524a1271826016e008508"
+ },
+ "cv/kalamang/f4/kalamang": {
+  "train.jsonl.gz": "a57126b2549ff89531d09b1ccb6ff8ccbbbfc23c21f060d41b01e633932e3099",
+  "validation.jsonl.gz": "c59c1594f1cf4016c82136745b7f79aa204a27b64092e30d0a9f70ee47959e8a",
+  "test.jsonl.gz": "aef118b3888bea91717326315bc1ae5d0a9a660f8754ac4098a3d98205b5dbcf"
+ },
+ "cv/kalamang/f5/kalamang": {
+  "train.jsonl.gz": "4b5e9db61540e383c6b5e97228a6eb9eda09cdcbd68c827d20e34553900398ed",
+  "validation.jsonl.gz": "12420636734338d239c5dfcf81b120ad6a872a231ea1c6031678781e2a3ece44",
+  "test.jsonl.gz": "464763339c692302ed1690b661cefd6b5e29eb79fe9f9d794251c20eef225285"
+ },
+ "cv/warlpiri/f1/warlpiri": {
+  "train.jsonl.gz": "ad66f3809b5c0acad9d9999df597a9765a4d7fefceb435e2a533105b0a7837a9",
+  "validation.jsonl.gz": "230108b7919a3d15a122e2f8507bab5ea8ecf341ec7d0315ec4157900f82c5f6",
+  "test.jsonl.gz": "578a3888db5aed76a3d53cbc612b835b5a46e9181daa417d4d72885ecefe447d"
+ },
+ "cv/warlpiri/f1/silver/gemma_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "37d1ca78404e4358e42d38d03c7d4bb136ddb5330ee0480a019157ed2ac7b564",
+  "validation.jsonl.gz": "7281352b1311ae5f2ac1c1fe059b5ce6dd21f433ec775a0ef1ea3ff4d976feca",
+  "test.jsonl.gz": "08acfc4309d91ad100ed38c8026f1d657b30500bff8d6b3bd0d47162a503ad76"
+ },
+ "cv/warlpiri/f2/warlpiri": {
+  "train.jsonl.gz": "6776148e4b6f3fdce102bdad90000c8cb30c96a06903fd49763ebd4278706f45",
+  "validation.jsonl.gz": "0ddd8a989fedd980a94a6179e922f7ad052c1cf6ad8a9c721efe7b0733b0b55e",
+  "test.jsonl.gz": "dc21aa299e4be86b28ce9d567de23aae3c83f33552c0d3ad77718b1ae0347c59"
+ },
+ "cv/warlpiri/f2/silver/gemma_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "059285ce44d7cfabc6983ca0d6ff855f333aa320437a2db51dba537403bbbf59",
+  "validation.jsonl.gz": "4e84eeec9e453751b32332ca3129aea82a3ef4070561987c033ccbff9b5cf2b9",
+  "test.jsonl.gz": "ce7f12eb997fd991f8cf2399462ed562dc00710cdff1676c5552232fab0fe967"
+ },
+ "cv/warlpiri/f3/warlpiri": {
+  "train.jsonl.gz": "8595af1ce11401be21492ef84fe1e00263a5c6ad37da8612ca2011cb51fb8eb4",
+  "validation.jsonl.gz": "11efd36c4ba6dc6b46071e81288fef58f6d53123ce01c892b39016ab771efe8c",
+  "test.jsonl.gz": "1778885c9df7da2a3e13242f1e38e0b16e20b842e5f9e39ff0a9aa2f679e474d"
+ },
+ "cv/warlpiri/f3/silver/gemma_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "8cf55612b1b9b33240085384c04211e5d7c99f5a1e2d9d14b21f11f36e159e2b",
+  "validation.jsonl.gz": "0534f275f51437d4ac779cf5de734d232c3a3a84137e8f1389b8a5eef8ee9f97",
+  "test.jsonl.gz": "1c539a6880426b2634a5daee903703d09446bc97c1d6996758cd1d64c09608e7"
+ },
+ "cv/warlpiri/f4/warlpiri": {
+  "train.jsonl.gz": "9362051d27bb6a20ee5772fc221f52bd420862d59a2dbb4bf967c88f5f456e24",
+  "validation.jsonl.gz": "e24d99e3f3a53a9b6e82d8064d3a8192a72bd6a8225065fb3a1376f9d0eae0a3",
+  "test.jsonl.gz": "86091e1e3794754d5c6bc71cd88b56773c724564b2f612082456dd4cfcc3a142"
+ },
+ "cv/warlpiri/f4/silver/gemma_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "87cb17611a7831fe60021bf275a18faabb93f399894d3293b878c2c7ee812ecd",
+  "validation.jsonl.gz": "9e81b54f7451d275062e93854c629aa5b8214715d96d48a3d80c965eefa0c1f3",
+  "test.jsonl.gz": "3dc0c9527db6b5aab5b02d92729cdfc506301c2b6a35d10f8468d41b37f5e1d3"
+ },
+ "cv/warlpiri/f5/warlpiri": {
+  "train.jsonl.gz": "a38562f803f29f57eb49e8e6d4931ab86bbd358e0d2d28258722b7a82479e3a8",
+  "validation.jsonl.gz": "e258d8dfad8a79c814339447a7018b5ae8a8df7464737ac03b08ceaa4d3424d5",
+  "test.jsonl.gz": "f4794bf2908704965dc417b76d61c0424e49a593df81ebddb31b3b46afbf316c"
+ },
+ "cv/warlpiri/f5/silver/gemma_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "0e31ea519a4db74408500a5ebd44807e6654cc61640cdde849fcd50c9e6ed4af",
+  "validation.jsonl.gz": "50796e4f24cfb40b6ecb4786fbdd2d2f2f7d5a0ec4f5292f32a7cb87aaa11898",
+  "test.jsonl.gz": "9de42697146cc7059f9a5a68592c98b60e833e286941c92676f81c6a4303e878"
+ },
+ "dictex/kalamang": {
+  "train.jsonl.gz": "4c3579e5c0115b8aa3203aeadb7bd6a702e4437592cd7d75eefabc8188ec916b",
+  "validation.jsonl.gz": "ba25c76fefb8ae13f1187a06a3a5b7d0507363b255158e441942645bf6870936",
+  "test.jsonl.gz": "3dd66eaee19059ea3f2c8b9c7bcaac13b11aab37177ec874203f1b5ee573b20a"
+ },
+ "dictex/palula": {
+  "train.jsonl.gz": "73c68a719e3a8f2939877d84b559a1e635a7f2f4d70a178e03679060f34ab7eb",
+  "validation.jsonl.gz": "e4357d7fb8e682445f5c8e8bb7b75e3f28f4596ad11d0003dbf67731e5597eab",
+  "test.jsonl.gz": "5ce4881df61694efc5fb1f49a1cb8fc43663ee909214dd307e583c969edd3509"
+ },
+ "dictex/sanzhi": {
+  "train.jsonl.gz": "658cb5846f129c2f1895dd82988356d3f19db2bf7459ab362132bdba36cbd109",
+  "validation.jsonl.gz": "bb37a48d87f56140805fde2133915bee76b97ad99d0ec7d4de62c17306f2d3b2",
+  "test.jsonl.gz": "1c2f19d8930389180800b15d8b830aaf46eed402dcebae2fbe0d1401a572b5dc"
+ },
+ "dictex/teop": {
+  "train.jsonl.gz": "146af4a94eede50cb3f3575da2742a6bf59dea19690c9182394d41276954d958",
+  "validation.jsonl.gz": "b0913899dbb20fb10db62ae6396034484ef685f2a4f727d9fd782e61007f6c14",
+  "test.jsonl.gz": "f4cdcae305a7b14a09905ee49deed827c3227d9ce35256b598444e1058744006"
+ },
+ "dictex_cv/kalamang/f1/kalamang": {
+  "train.jsonl.gz": "96230503ab0513744606df68fcec5d8c62672c0d072b0a3c65c4825dc6853f02",
+  "validation.jsonl.gz": "e94ab64f6c8d88a519c5c7a81200cccba69a88891c867e8c94e415e004f6997f",
+  "test.jsonl.gz": "20bd0c0d29f70bba098df007df082df53c7c272f65bee02bcb87254137fb2671"
+ },
+ "dictex_cv/kalamang/f2/kalamang": {
+  "train.jsonl.gz": "4fe723848aa112d708c35b6e10c9944195536dae501bb8f6e50e8b488bdae9bf",
+  "validation.jsonl.gz": "b9154a47ce6ca58f3f0cd0952fbc93ca94a542b1cece545de361d75370946a3e",
+  "test.jsonl.gz": "69c5797153a47e2e8ee98d40162087a31723626c242eca6cb8d54d2417cef662"
+ },
+ "dictex_cv/kalamang/f3/kalamang": {
+  "train.jsonl.gz": "ca40d1e5245d64bc3d03630aad701e1ce45aa53561dda67ec9d132bae736cd70",
+  "validation.jsonl.gz": "678a914e78cbb31f14d8d3dfbe9bbc8e7bbf377ffaaa403c6520c514eb28ae47",
+  "test.jsonl.gz": "d87760fbbd03e3d975e56be6664bda65df8826c672d524a1271826016e008508"
+ },
+ "dictex_cv/kalamang/f4/kalamang": {
+  "train.jsonl.gz": "e98db012db5de65e3892e45e5af767f34aecf6f98e767edc060ffef0deedad76",
+  "validation.jsonl.gz": "c59c1594f1cf4016c82136745b7f79aa204a27b64092e30d0a9f70ee47959e8a",
+  "test.jsonl.gz": "aef118b3888bea91717326315bc1ae5d0a9a660f8754ac4098a3d98205b5dbcf"
+ },
+ "dictex_cv/kalamang/f5/kalamang": {
+  "train.jsonl.gz": "4298af6564d820bc5558aba41d089029f54298db08a6f838f95e7cf09ce609b3",
+  "validation.jsonl.gz": "12420636734338d239c5dfcf81b120ad6a872a231ea1c6031678781e2a3ece44",
+  "test.jsonl.gz": "464763339c692302ed1690b661cefd6b5e29eb79fe9f9d794251c20eef225285"
+ },
+ "dictex_glossed/palula": {
+  "train.jsonl.gz": "a8426b10e07da7e1515ebe6f06765edcb47cfb7766a0c1e7ace7f072549088f1",
+  "validation.jsonl.gz": "e4357d7fb8e682445f5c8e8bb7b75e3f28f4596ad11d0003dbf67731e5597eab",
+  "test.jsonl.gz": "5ce4881df61694efc5fb1f49a1cb8fc43663ee909214dd307e583c969edd3509"
+ },
+ "dictex_glossed_notext/palula": {
+  "train.jsonl.gz": "754144cd5b1ff008a90e09822167a61f3c66acaea5b27721190a2c77ed430caa",
+  "validation.jsonl.gz": "e4357d7fb8e682445f5c8e8bb7b75e3f28f4596ad11d0003dbf67731e5597eab",
+  "test.jsonl.gz": "5ce4881df61694efc5fb1f49a1cb8fc43663ee909214dd307e583c969edd3509"
+ },
+ "dictex_notext/palula": {
+  "train.jsonl.gz": "cff6fc0e134e79d3297425be92e49e747af63bc9279559c9f94124cec2f74ee2",
+  "validation.jsonl.gz": "e4357d7fb8e682445f5c8e8bb7b75e3f28f4596ad11d0003dbf67731e5597eab",
+  "test.jsonl.gz": "5ce4881df61694efc5fb1f49a1cb8fc43663ee909214dd307e583c969edd3509"
+ },
+ "focus2_splits/polygloss/achi": {
+  "train.jsonl.gz": "b2a0d9712d5d5ec820053ea159433e0bf8b1e0895c7e7bc17aa33c48a91d01e5",
+  "validation.jsonl.gz": "05b55ee72f8004acc21c0d176c0813ed22d46aeecdda1957c0384458adc9d048",
+  "test.jsonl.gz": "f8b2ddeffb7438e3024a4a38fc92feca0e0ca05df344a63ac87f7a348718efa4"
+ },
+ "focus2_splits/polygloss/beami": {
+  "train.jsonl.gz": "76f0d7cdeb98ba64cd93489adda89fb59dbc5b8db1b10f0b8837cff1f8c18257",
+  "validation.jsonl.gz": "7bff880ebaab931002246728ec8fd27d9211e8724388e9e6b3ff3b6bfa8a927c",
+  "test.jsonl.gz": "b25fac5f529ef084ac47c8b4e7f72a69006e6eb1a69241361623be8cc5f7bac4"
+ },
+ "focus2_splits/polygloss/kamano": {
+  "train.jsonl.gz": "799d034dbc928ce7aa41ba025431922a4ecee34ad8ee52194c6dc1a215e06d81",
+  "validation.jsonl.gz": "85bc8aae2a899a0e7d79d885af660bde87aa79d2b9bd2f46f699b1c7beed9560",
+  "test.jsonl.gz": "1f37c4d7676107ee75a75b8e25d93825926175f1fd1b18f51ac19464cdf1291c"
+ },
+ "focus2_splits/polygloss/western_apache": {
+  "train.jsonl.gz": "f656463bcf38c92cfcad8803365f99d319da0b47e99a466c6540ef29aa190d20",
+  "validation.jsonl.gz": "3627594101ee1c5b34d04f4bcccc277462378bd134dfbb84c838065d2dd70e2e",
+  "test.jsonl.gz": "1452797dbb0d4e0cd521b7bb557f0d738cfdcc3f4a991d7f5567384cde1a909a"
+ },
+ "focus2_splits/polygloss_notrans/achi": {
+  "train.jsonl.gz": "de723ab33b98c399d037078ab4a3a1956459db074511294b5564b044ac1dcab0",
+  "validation.jsonl.gz": "5882eab2199d817974316779ad704f5693ddeaee8a197233d84df1cce2d5840a",
+  "test.jsonl.gz": "206c25c6899ad91066c4665d04b4d873a1890e6e95e618b38780f5bad5ff5e3f"
+ },
+ "focus2_splits/polygloss_notrans/beami": {
+  "train.jsonl.gz": "309c548d824726fcbd54998c108cb32c231778e265a7e70d8aef84cbd5af5e5e",
+  "validation.jsonl.gz": "9d9b32e1ecb20f07ed3d6e3b8e45276a1799cb6e9d011cb0247dc501a486d255",
+  "test.jsonl.gz": "35b9ec12168189a771f781875e07f4e6b7fc5f14af0243a7d180f1a110dfaf2a"
+ },
+ "focus2_splits/polygloss_notrans/kamano": {
+  "train.jsonl.gz": "4d6150bdd149d93984bd5d41400cbaef95389413bd0e0f8d748a00d9b01ae247",
+  "validation.jsonl.gz": "de9997ae03ed3b4c67e0d4e9b000097f0b679b2f55c65d4968021ecd7fa79eba",
+  "test.jsonl.gz": "99c37e87c9d698196aa86ae9e60625bffcc9c352d3bebc07989be8c595d3cea9"
+ },
+ "focus2_splits/polygloss_notrans/western_apache": {
+  "train.jsonl.gz": "83a0aa012be09a86a274732fcf81e7eeeabf4ef8b7327ce01c7af1d9a56d98cb",
+  "validation.jsonl.gz": "dfb0b820d2d4b1f8a595dbb42a0fcb2759ad8345ef0bb129217efc5ad831661d",
+  "test.jsonl.gz": "1f2aae2c98b2414b06ac8dcd69b9d64034e8cb9364c18b67c914f99223d4053f"
+ },
+ "focus2_splits/polygloss_test_notrans/achi": {
+  "train.jsonl.gz": "b2a0d9712d5d5ec820053ea159433e0bf8b1e0895c7e7bc17aa33c48a91d01e5",
+  "validation.jsonl.gz": "5882eab2199d817974316779ad704f5693ddeaee8a197233d84df1cce2d5840a",
+  "test.jsonl.gz": "206c25c6899ad91066c4665d04b4d873a1890e6e95e618b38780f5bad5ff5e3f"
+ },
+ "focus2_splits/polygloss_test_notrans/beami": {
+  "train.jsonl.gz": "76f0d7cdeb98ba64cd93489adda89fb59dbc5b8db1b10f0b8837cff1f8c18257",
+  "validation.jsonl.gz": "9d9b32e1ecb20f07ed3d6e3b8e45276a1799cb6e9d011cb0247dc501a486d255",
+  "test.jsonl.gz": "35b9ec12168189a771f781875e07f4e6b7fc5f14af0243a7d180f1a110dfaf2a"
+ },
+ "focus2_splits/polygloss_test_notrans/kamano": {
+  "train.jsonl.gz": "799d034dbc928ce7aa41ba025431922a4ecee34ad8ee52194c6dc1a215e06d81",
+  "validation.jsonl.gz": "de9997ae03ed3b4c67e0d4e9b000097f0b679b2f55c65d4968021ecd7fa79eba",
+  "test.jsonl.gz": "99c37e87c9d698196aa86ae9e60625bffcc9c352d3bebc07989be8c595d3cea9"
+ },
+ "focus2_splits/polygloss_test_notrans/western_apache": {
+  "train.jsonl.gz": "f656463bcf38c92cfcad8803365f99d319da0b47e99a466c6540ef29aa190d20",
+  "validation.jsonl.gz": "dfb0b820d2d4b1f8a595dbb42a0fcb2759ad8345ef0bb129217efc5ad831661d",
+  "test.jsonl.gz": "1f2aae2c98b2414b06ac8dcd69b9d64034e8cb9364c18b67c914f99223d4053f"
+ },
+ "silver/splits/byt5_n100/japhug": {
+  "train.jsonl.gz": "59476ed98daa76c5638c4f7798331ac1864bf94ec7257ed67bfd66804aa922f5",
+  "validation.jsonl.gz": "e345acf442f2a8b804ed215c49e31bb58c421334e6728c4c0fdea20465482931",
+  "test.jsonl.gz": "3c5a43160e23044003cc97277d87deee224c07e3b2e8e3f5d9b83212a5f29a60"
+ },
+ "silver/splits/byt5_n100/warlpiri": {
+  "train.jsonl.gz": "f00d8d2822e27add96c5fb48a026b6891a32de31a83a2547fcd6e7012237ed9a",
+  "validation.jsonl.gz": "ec8329a1f2aa6f5ecba71dd41698be94a0842e652da71ed71d83a8a2f730f4aa",
+  "test.jsonl.gz": "7809fd2a79b7b79d3041d5fe8060714f73d106266fc83ee208bf21775b1cca4d"
+ },
+ "silver/splits/byt5_n100_test_notrans/japhug": {
+  "train.jsonl.gz": "59476ed98daa76c5638c4f7798331ac1864bf94ec7257ed67bfd66804aa922f5",
+  "validation.jsonl.gz": "a45d1db0c0a8d9b48c0322cd7ccbfe31343917283af6ebe517b02dd269bb8629",
+  "test.jsonl.gz": "0a153f64efd6bd624d6ed77b32ce2e4d832951c6ab3973260a84d34040051ea8"
+ },
+ "silver/splits/byt5_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "f00d8d2822e27add96c5fb48a026b6891a32de31a83a2547fcd6e7012237ed9a",
+  "validation.jsonl.gz": "866adcfc42e1739bb506b078794a7861d150f1c4a1fe50f83af395cf9020f43f",
+  "test.jsonl.gz": "c467aeace0901575c5f9bf20efeb90f0cd76392b7789dec6d1feb8e861dae60f"
+ },
+ "silver/splits/byt5_n200/japhug": {
+  "train.jsonl.gz": "7bf682695f18bf54ea3c34bbd16877449e586c01e2c778ea383a0cd9723a5601",
+  "validation.jsonl.gz": "9ca5c37340c9ebe3854b7bd316ffaa7a14cdae43d9be9ffa0415e8472947c9af",
+  "test.jsonl.gz": "8cca033f333b98b21ae424032f2ea63c90a1b9ec677d5c95a3c1319fb5f1539a"
+ },
+ "silver/splits/byt5_n200/warlpiri": {
+  "train.jsonl.gz": "1e6a85248ff726232de19b0333296c6e405e16efbe9a6ced1b8bf66e8f683c91",
+  "validation.jsonl.gz": "22fbc114e31ba59649cbdf887e12e3aa11cfeeb1a5561f2b0f41f4a8a99ce4c5",
+  "test.jsonl.gz": "0c3be601304a228bca3cc5119f6643eabf0651b81c2984c1c913436786230708"
+ },
+ "silver/splits/byt5_n200_test_notrans/japhug": {
+  "train.jsonl.gz": "7bf682695f18bf54ea3c34bbd16877449e586c01e2c778ea383a0cd9723a5601",
+  "validation.jsonl.gz": "8bbdb3cb0ff21fb1838ab755319291dd31aafdac288e1981d0a75bc25b0e059f",
+  "test.jsonl.gz": "a433b18a787d309214892b3301133944080d056b70cda0d88142f22d30e118ee"
+ },
+ "silver/splits/byt5_n200_test_notrans/warlpiri": {
+  "train.jsonl.gz": "1e6a85248ff726232de19b0333296c6e405e16efbe9a6ced1b8bf66e8f683c91",
+  "validation.jsonl.gz": "953d73580db4e9076b3bf382013ceb66939f920ed069d06596a8ed724b15e3b8",
+  "test.jsonl.gz": "916963592be4080d2d1d93f7e23faad0ab1e0e31af07e89cb1759df1aa990f66"
+ },
+ "silver/splits/byt5_n50/japhug": {
+  "train.jsonl.gz": "849d5bae8c5ddda4874f69a20bca796789b3ee85a1bf39ba5f9a7b9437ac912a",
+  "validation.jsonl.gz": "f3d32a61bcef72aae16e38dd6a0804cd28291998bbfd7248d436789af25e8288",
+  "test.jsonl.gz": "560057fec77429b80a319f291f69547b570651c06810eb53dfb10238586e5bb0"
+ },
+ "silver/splits/byt5_n50/warlpiri": {
+  "train.jsonl.gz": "f6f208d6b5494bedbc7bd82f6f947c1ded3fed1f563e58120dfffd0f3f8d4c82",
+  "validation.jsonl.gz": "b092bbd539c27509d18daaab0882c25f7553074c72bc1034f3bb043f1fa4ec93",
+  "test.jsonl.gz": "b22ffa5f1c7ea21b159a23118ce75d7f7e069a9766609c7d6287d92b68eb1b56"
+ },
+ "silver/splits/byt5_n50_test_notrans/japhug": {
+  "train.jsonl.gz": "849d5bae8c5ddda4874f69a20bca796789b3ee85a1bf39ba5f9a7b9437ac912a",
+  "validation.jsonl.gz": "e70b79780c1e420f1265c4418ddf37dc5ee0d7df444144c9f96ea119bce5c2bd",
+  "test.jsonl.gz": "d8f4b46ca180474ced8721affc4214405aa221fa3847edbb37df2889cd02d64d"
+ },
+ "silver/splits/byt5_n50_test_notrans/warlpiri": {
+  "train.jsonl.gz": "f6f208d6b5494bedbc7bd82f6f947c1ded3fed1f563e58120dfffd0f3f8d4c82",
+  "validation.jsonl.gz": "3acf99ec9a13a29fc8c835db70385c5400aacd4d68f4a9fc2a8737fbf76dc66e",
+  "test.jsonl.gz": "546c5afb668f6662c7a4ac511e3f915fa93db4dcbea1ca4fb7297b111a30a75f"
+ },
+ "silver/splits/byt5_nfull_test_notrans/japhug": {
+  "train.jsonl.gz": "c2b56a18a62bc94831c441a77754aa30d3ef5c8cc0383a7666a8137386867333",
+  "validation.jsonl.gz": "0b8ecc6de221fa585910b11c6573859bc2685645ad1cba79e1de849e1bded19c",
+  "test.jsonl.gz": "6ec4defb78ca0c34910c2ed60f0c324fb64706172565bcee71c7da77994bf5e7"
+ },
+ "silver/splits/byt5_nfull_test_notrans/warlpiri": {
+  "train.jsonl.gz": "7bec86b37f4502497dbbdd5583fff6d1c86b9e09fc9660421d73e8601ca511b4",
+  "validation.jsonl.gz": "de2c64080613d4de0623116fb93d2470720db79188f18e7d8d0e4269eac6ec91",
+  "test.jsonl.gz": "8d24d304f33d6aba0cb53ffae536f41edfaa250c62f266b076518a44f13d577b"
+ },
+ "silver/splits/gemma_n0/japhug": {
+  "train.jsonl.gz": "a0d37b4babee64e766c98a1af276324bab90a0e3a2e702146ba8565e36183034",
+  "validation.jsonl.gz": "8925c7d1890790fdc72628062d8da92f1b7e953e19ceca00ba72b9257a28f553",
+  "test.jsonl.gz": "f77d5fd44c5f832f7b4d03078dfee712d1185e07e1894e13804d5f652c16e326"
+ },
+ "silver/splits/gemma_n0/warlpiri": {
+  "train.jsonl.gz": "5f82cd0642f03e2e6052e021421536712be5ea63e350e46fae4683f8b4c0c052",
+  "validation.jsonl.gz": "44b4a17023ee96137f6508c29cab024856850178c62c79222bdd0c5ec4c3eb48",
+  "test.jsonl.gz": "2489e0fd94f40f4bf405dd3de9a947cdd9d41aa5cf47ce0970e49151e38593ec"
+ },
+ "silver/splits/gemma_n0_test_notrans/japhug": {
+  "train.jsonl.gz": "a0d37b4babee64e766c98a1af276324bab90a0e3a2e702146ba8565e36183034",
+  "validation.jsonl.gz": "38a968926cf7c1a85b60adeda100af5df3399ceee0b905c195582e6803b93790",
+  "test.jsonl.gz": "986f48e3acd71f342e6e6fa9e08bd281178cacf46b1565def4091535300e1f7f"
+ },
+ "silver/splits/gemma_n0_test_notrans/warlpiri": {
+  "train.jsonl.gz": "5f82cd0642f03e2e6052e021421536712be5ea63e350e46fae4683f8b4c0c052",
+  "validation.jsonl.gz": "eb70b93a63f53a57f177396a7370900285fe2e3116fc5655a8608fd250b7cb83",
+  "test.jsonl.gz": "9de87703d7a78e94578898c90e316c6400e50adaa8f829e7019931999146f75f"
+ },
+ "silver/splits/gemma_n100/japhug": {
+  "train.jsonl.gz": "26475fe88f7b497021f0fbff39b5fee6765dabd77cc17976d89358d7bd6a7ba9",
+  "validation.jsonl.gz": "a4af9a0c61163c30f06b7872202478b96046d030bb4767f65fad1d53d81ee332",
+  "test.jsonl.gz": "ab1788a8f512c0283e06eeea351d4071a3df649a01fc9f5af48b99454b663a2d"
+ },
+ "silver/splits/gemma_n100/warlpiri": {
+  "train.jsonl.gz": "798f27a3ae3e58e71267a80245c904441ff375c265f0e0ba62c59a2064def5f8",
+  "validation.jsonl.gz": "8b559ff82a019a53e3425c1e3b4d4ab28b7b0b69126f43ef83c89b0793b73351",
+  "test.jsonl.gz": "e96591d1a7ebb6007f48e368ef482bd6fe7cbc267d04aa5db33b8d8eaa22dd4d"
+ },
+ "silver/splits/gemma_n100_test_notrans/japhug": {
+  "train.jsonl.gz": "26475fe88f7b497021f0fbff39b5fee6765dabd77cc17976d89358d7bd6a7ba9",
+  "validation.jsonl.gz": "f0285cf0496150ba6ee11680380a1ba227628cc01325879b3d71daa9aa13f3f6",
+  "test.jsonl.gz": "44a4a140ae10e3a4405ad28b9ac47e6a55bca289669ef77d0c751db0035e3a76"
+ },
+ "silver/splits/gemma_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "798f27a3ae3e58e71267a80245c904441ff375c265f0e0ba62c59a2064def5f8",
+  "validation.jsonl.gz": "a47f829e1a26a1ab594786d7c73a5a1f1fc4bbeac74fbe828624573d90bb4f4b",
+  "test.jsonl.gz": "dfe74bbc5334feead07c07049ef987fa71f576fe1d0470c404e96a7346b69fca"
+ },
+ "silver/splits/gemma_n200/japhug": {
+  "train.jsonl.gz": "76fd19e461b4afb2133b8ac1e07f54305d4e0f0fbf1cbc3f1d6dc330355a3868",
+  "validation.jsonl.gz": "cd73e7b507fed7d9503fdaf28d7364f739f1e3c2f213651779bac4d1263b2426",
+  "test.jsonl.gz": "a6a87aa170ddc73d0735105d361198660bd3f59e27098a851bb2b9b4fcbd52e8"
+ },
+ "silver/splits/gemma_n200/warlpiri": {
+  "train.jsonl.gz": "f7e56d2b34863a4d46a94086237c29571ce18cc39592d1b229e343930849437a",
+  "validation.jsonl.gz": "4f355fc17fe31de74d035bcd952df7014922889b0f65703b0f27ec5f7f67d227",
+  "test.jsonl.gz": "b1f0702a5eec3d161572f31e2c7671bff26941c7291b5f36c5639b6c4363ba95"
+ },
+ "silver/splits/gemma_n200_test_notrans/japhug": {
+  "train.jsonl.gz": "76fd19e461b4afb2133b8ac1e07f54305d4e0f0fbf1cbc3f1d6dc330355a3868",
+  "validation.jsonl.gz": "bcf927a5a48c1c73870d1302801813c5106e5d311c92cbb06bced0cb2b666106",
+  "test.jsonl.gz": "846f7186d5fdcddb97bfe64449c25cdcf001089f3fdcb39f03416fc46d2f22bc"
+ },
+ "silver/splits/gemma_n200_test_notrans/warlpiri": {
+  "train.jsonl.gz": "f7e56d2b34863a4d46a94086237c29571ce18cc39592d1b229e343930849437a",
+  "validation.jsonl.gz": "8091be7d947adc69917c47ff7ad2db0b95bde80ddea2e54e636da4da7f0bf649",
+  "test.jsonl.gz": "754e4f8e47bd04ae9f99799db04bbd30b2c9786a994840cb46ed65ae524e78ba"
+ },
+ "silver/splits/gemma_n50/japhug": {
+  "train.jsonl.gz": "b2400b8097544d7f704a37858b6829b892bb68db4f9c20147add7b174349f838",
+  "validation.jsonl.gz": "cc6095c73346952de1c55d4f916916148c5fa187e97f6530b046c147c6ae3acb",
+  "test.jsonl.gz": "309485bd04e528b099080b2e6da16dde053603dbb984a720f0238b5174fa1cc6"
+ },
+ "silver/splits/gemma_n50/warlpiri": {
+  "train.jsonl.gz": "9e0e8b1a0ca6814c45cf68f208c79d2632317ed85dd0a0c0506710c74730a668",
+  "validation.jsonl.gz": "1ead4091eb4d0b2d289e1902eea1c78caa4772c9d1bb3d9dd61d2b70526e2c77",
+  "test.jsonl.gz": "4aabd5f6e91e617baa0650a753857e07fb89af8e2a74160a394c0240f3dbc397"
+ },
+ "silver/splits/gemma_n50_test_notrans/japhug": {
+  "train.jsonl.gz": "b2400b8097544d7f704a37858b6829b892bb68db4f9c20147add7b174349f838",
+  "validation.jsonl.gz": "18203ec972a7d7c86dcbd863e2bfa0b962a97d6901f3bb8d67b59cbb612c258b",
+  "test.jsonl.gz": "a72d8d2db5c5e9aff22e851da3374a1dfc4f3e3bc1f27bdf940995e24fc66d5e"
+ },
+ "silver/splits/gemma_n50_test_notrans/warlpiri": {
+  "train.jsonl.gz": "9e0e8b1a0ca6814c45cf68f208c79d2632317ed85dd0a0c0506710c74730a668",
+  "validation.jsonl.gz": "4187d6a6a6cdfa60051936bf20461e50a8940dace37857236e1ad2c519f2aeb6",
+  "test.jsonl.gz": "9441da0f5fe36db99f472bf035ec69934f39cdd73eb8d021c5e3c337988e2260"
+ },
+ "silver/splits/gemma_nfull_test_notrans/japhug": {
+  "train.jsonl.gz": "c2b56a18a62bc94831c441a77754aa30d3ef5c8cc0383a7666a8137386867333",
+  "validation.jsonl.gz": "7c63f0d4d13b7c41d681a77d80829f3556237a06799f44902cb71cc106de742f",
+  "test.jsonl.gz": "e66f9ab92d6411b43a21d0202c9c262073e4e517cf53b9c5fb72d66a25d312de"
+ },
+ "silver/splits/gemma_nfull_test_notrans/warlpiri": {
+  "train.jsonl.gz": "7bec86b37f4502497dbbdd5583fff6d1c86b9e09fc9660421d73e8601ca511b4",
+  "validation.jsonl.gz": "2ddcb1b7933362ca37f0b6eeeb493b17d8ff3b02c009c7cb5d272c6a0003b513",
+  "test.jsonl.gz": "28358cc2662174bfee9230ba040532d4aa5b92007cea44942b12c2dd72e88ca6"
+ },
+ "silver/splits/k1_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "5138099b9d815f4350f935d1850ef4d39b8e6f4f925aa58cd957295479309338",
+  "validation.jsonl.gz": "70f830651540021b326abf86a9c32b138591abb7eec24bdee872039f015db539",
+  "test.jsonl.gz": "3b926d006247c42c152dd0cf2340aebbc1df8ab91157e6992c5e96b32a759a3c"
+ },
+ "silver/splits/k2_n200_test_notrans/warlpiri": {
+  "train.jsonl.gz": "c85de0f2ea857eab3b6daf4229f8f32dde2a1f2247540a4f8f42ca2e34243685",
+  "validation.jsonl.gz": "d675f1c0093a7e578b8f789480d95f29c492c9d28db645df04fa1ef2ce975e66",
+  "test.jsonl.gz": "7cbb28e720b2fa0ab68e21a965e9cdc39013a988b637492484445caacd9c5e4c"
+ },
+ "silver/splits/k3_n100_test_notrans/japhug": {
+  "train.jsonl.gz": "7732d84c8499f8c9baef464d769aa865289e1f8572d0781fcf9fcd3ea0c8f4c9",
+  "validation.jsonl.gz": "68dd8bb1706189afb5d7f08461b040cc02942aef7c870b8b7825d3ccf399e06f",
+  "test.jsonl.gz": "2b9972100734dc3c2279a296ddf5f3f3e961a4d3a4da985c2a455f5831bf1e70"
+ },
+ "silver/splits/k3_n100_test_notrans/warlpiri": {
+  "train.jsonl.gz": "373b291d3cc9e725e9565824ec38df3e22ef08a9e71263afdec9080f98ee5ed3",
+  "validation.jsonl.gz": "bb5163b1710d8a2055b1da7e7a0133b3a9187dd9a7d0c0b28a7d8d6e1eac4d33",
+  "test.jsonl.gz": "68cf42f4944d07cf275631f6d0fcaf2e9aa3a9e00dba179ac9a835508e49897f"
+ },
+ "silver/splits/k3_n200_test_notrans/japhug": {
+  "train.jsonl.gz": "bc12a7a6ab8b16b5bc6d6afb2fa2c1c816e137939bac7362d170626a493f82d3",
+  "validation.jsonl.gz": "aae42f994cfc452e6f96e9173658f227fec3add12c6fc77b5719a8cff7851311",
+  "test.jsonl.gz": "5d840f455e679a6bd1ec4fde14939e78c2ece25acb8e2bf9db9de66d011b1c06"
+ },
+ "silver/splits/k3_n200_test_notrans/warlpiri": {
+  "train.jsonl.gz": "f57c428158e6133a8d0d803d885250dc1627df29f15f9b34a93725b058c83e8b",
+  "validation.jsonl.gz": "cd0bb60da6060ba6fd275cd8947f266d0a0d8d7771198e690b37b09852fbc331",
+  "test.jsonl.gz": "433e80e94dccf8d0366255deb7505b898e648ec57f23de2be28d22f477aa6627"
+ },
+ "splits/akan": {
+  "train.jsonl.gz": "b59ea9019b5523bfc41429b93502aaa1fd4ca80efac6ae6411e87fe67e05a626",
+  "validation.jsonl.gz": "4a3b1e47e7b1ac029f0e891cb86255c2e3b9b57942715b58b5c4b796366ef679",
+  "test.jsonl.gz": "30ac9b7a4313c07ce6c4e183b6d51b4c198b1eda21dfa6180e049c6dde4d09ce"
+ },
+ "splits/fwe": {
+  "train.jsonl.gz": "c037b5593731c9372373c2838bd9b6b530ac5fe36259a163351e1026fd0df24f",
+  "validation.jsonl.gz": "e087593a0a4a31da33833e21f2df85d19323a5f0f06ea02ef8ee32e76348c938",
+  "test.jsonl.gz": "725fba59245dba968c22e6a9160725668c712380d1d9e9ff1661fa61c51c349d"
+ },
+ "splits/hausa": {
+  "train.jsonl.gz": "985ac1e1d341457c3446a749883c7ae1e0e5ed18db618b4d329672cf8f92bec5",
+  "validation.jsonl.gz": "de1a5075ceca0fd78ce66c6186713c8c9433ac8a2f6e159941196dcfb4551cd9",
+  "test.jsonl.gz": "e3b1e1f5a0a598d53547de1ec2b937d8586747f71d298dd7290a73de4f0f7c42"
+ },
+ "splits/japhug": {
+  "train.jsonl.gz": "c2b56a18a62bc94831c441a77754aa30d3ef5c8cc0383a7666a8137386867333",
+  "validation.jsonl.gz": "ea297f74d19288e9c80e92f972c8d4e0d557c0b5b88bc4494760fdb1847b65d9",
+  "test.jsonl.gz": "6c32ba72c792b62b9fd2c31b8f7ac4fe0055fc67b35e57cc87beb104bf49d254"
+ },
+ "splits/kalamang": {
+  "train.jsonl.gz": "c457223880257eaa298478f0625d271a88db774ee3034d320242b1ddb6c6d21d",
+  "validation.jsonl.gz": "ba25c76fefb8ae13f1187a06a3a5b7d0507363b255158e441942645bf6870936",
+  "test.jsonl.gz": "3dd66eaee19059ea3f2c8b9c7bcaac13b11aab37177ec874203f1b5ee573b20a"
+ },
+ "splits/palula": {
+  "train.jsonl.gz": "c062f118471ab4a77af60919b0301260d86ec52dc3d119a26dba3a7ddae71ae3",
+  "validation.jsonl.gz": "e4357d7fb8e682445f5c8e8bb7b75e3f28f4596ad11d0003dbf67731e5597eab",
+  "test.jsonl.gz": "5ce4881df61694efc5fb1f49a1cb8fc43663ee909214dd307e583c969edd3509"
+ },
+ "splits/sanzhi": {
+  "train.jsonl.gz": "6899fa7b409796931b68801d22baef2b2fbd725989a855dd3950230095703c56",
+  "validation.jsonl.gz": "bb37a48d87f56140805fde2133915bee76b97ad99d0ec7d4de62c17306f2d3b2",
+  "test.jsonl.gz": "1c2f19d8930389180800b15d8b830aaf46eed402dcebae2fbe0d1401a572b5dc"
+ },
+ "splits/teop": {
+  "train.jsonl.gz": "459ce0a493084454ccdaa3afc88f09b9fb031d87b80d46d5c96fbdbb219132eb",
+  "validation.jsonl.gz": "b0913899dbb20fb10db62ae6396034484ef685f2a4f727d9fd782e61007f6c14",
+  "test.jsonl.gz": "f4cdcae305a7b14a09905ee49deed827c3227d9ce35256b598444e1058744006"
+ },
+ "splits/ulwa": {
+  "train.jsonl.gz": "30c5ce203aeae0a88aafd6547235eb4b31f58f32a234cbe3095144e11016758e",
+  "validation.jsonl.gz": "d2a4fc426fb84c4159d8c67ab2dfdf31eaea1b8ab628662cbe1f6be07ea032b8",
+  "test.jsonl.gz": "6cb53968da4f56351ed63c063500342302913a753baab2448044cf6fb5143b38"
+ },
+ "splits/warlpiri": {
+  "train.jsonl.gz": "7bec86b37f4502497dbbdd5583fff6d1c86b9e09fc9660421d73e8601ca511b4",
+  "validation.jsonl.gz": "deca61652d2ac2f2c76f8f82cb62db70a6b7e2efbbb0dba066661f062e596078",
+  "test.jsonl.gz": "749763d17031bf938cc5d211a0d099e9cc68af3e217e0f813ba95d22b3a9a680"
+ }
+}

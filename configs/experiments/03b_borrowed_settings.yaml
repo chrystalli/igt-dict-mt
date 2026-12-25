@@ -1,0 +1,125 @@
+phase: 3b
+title: borrowed settings
+defaults:
+  eval_at_start: false
+  test_eval_epochs: [-1]
+grids:
+- name: p3b_stem_rates
+  languages: [warlpiri, japhug]
+  conditions: [c2_lexical, c7_dict_stems]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.001]
+  overrides:
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: cv_warlpiri_f1
+  languages: [warlpiri]
+  conditions: [c0_text, c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides:
+    learning_rate: 0.0003
+    splits_dir: data/cv/warlpiri/f1
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: cv_warlpiri_f2
+  languages: [warlpiri]
+  conditions: [c0_text, c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides:
+    learning_rate: 0.0003
+    splits_dir: data/cv/warlpiri/f2
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: cv_warlpiri_f3
+  languages: [warlpiri]
+  conditions: [c0_text, c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides:
+    learning_rate: 0.0003
+    splits_dir: data/cv/warlpiri/f3
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: cv_warlpiri_f4
+  languages: [warlpiri]
+  conditions: [c0_text, c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides:
+    learning_rate: 0.0003
+    splits_dir: data/cv/warlpiri/f4
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: cv_warlpiri_f5
+  languages: [warlpiri]
+  conditions: [c0_text, c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides:
+    learning_rate: 0.0003
+    splits_dir: data/cv/warlpiri/f5
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: p3b_r0_30ep_japhug
+  languages: [japhug]
+  conditions: [r0_english]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+    num_train_epochs: [30]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    char_map: true
+    max_target_length: 512
+    max_new_tokens: 512
+    validation_eval_epochs: [5, 10, 15, 20, 25, -1]
+- name: p3b_r8_seeds_japhug
+  languages: [japhug]
+  conditions: [r8_two_step]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.0003]
+    num_train_epochs: [30]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    char_map: true
+    max_target_length: 1024
+    max_new_tokens: 1024
+    train_batch_size: 2
+    gradient_accumulation_steps: 16
+    validation_eval_epochs: [5, 10, 15, 20, 25, -1]
+- name: p3b_r8_tuning_japhug
+  languages: [japhug]
+  conditions: [r8_two_step]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0003, 0.001, 0.002]
+    num_train_epochs: [20, 30]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    char_map: true
+    max_target_length: 1024
+    max_new_tokens: 1024
+    train_batch_size: 2
+    gradient_accumulation_steps: 16
+    validation_eval_epochs: [5, 10, 15, 20, 25, -1]
+- name: p3b_r8_tuning_warlpiri
+  languages: [warlpiri]
+  conditions: [r8_two_step]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0003, 0.001, 0.002]
+    num_train_epochs: [20, 30]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    max_target_length: 1024
+    max_new_tokens: 1024
+    validation_eval_epochs: [5, 10, 15, 20, 25, -1]
+- name: p3b_warlpiri_rate_edge
+  languages: [warlpiri]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.002, 0.003]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    max_target_length: 512
+    max_new_tokens: 512
+    validation_eval_epochs: [5, 10, 15, -1]

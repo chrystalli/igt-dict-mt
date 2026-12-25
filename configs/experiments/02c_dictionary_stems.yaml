@@ -1,0 +1,18 @@
+phase: 2c
+title: dictionary stems
+defaults: {}
+grids:
+- name: p2_dictionary
+  languages: [akan, hausa, warlpiri, japhug]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+- name: tuned_dictionary
+  languages: [warlpiri, japhug]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    eval_at_start: false
+    validation_eval_epochs: [5, 10, 15, -1]
+    test_eval_epochs: [-1]

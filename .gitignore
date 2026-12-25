@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.env*
+*.key
+
+# Rebuilt data: see data/README.md before sharing any of it
+/data/*
+!/data/README.md
+!/data/checksums.json
+!/data/dictionaries/
+!/data/focus2/
+
+# Outputs
+/experiments/
+/checkpoints/
+*.safetensors
+*.bin
+*.pt

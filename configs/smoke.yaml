@@ -1,0 +1,6 @@
+# Checks the pipeline in a minute or two; the scores mean nothing.
+run_dir: experiments/smoke
+num_train_epochs: 1
+max_train_samples: 64
+max_eval_samples: 16
+test_eval_epochs: [0, 1]

@@ -1,0 +1,6 @@
+# One GPU with about 96 GB. Changes no training setting. The cap leaves room for four 600M runs side by side; the larger
+# models raise it (configs/models/).
+eval_batch_size: 32
+gpu_memory_fraction: 0.23
+dataloader_num_workers: 2
+progress_bars: false

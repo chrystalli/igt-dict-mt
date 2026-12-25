@@ -1,0 +1,25 @@
+# The training recipe of every experiment. Experiment files override the learning rate, the number of epochs and the
+# direction; hardware profiles (configs/hardware/) change only memory and speed.
+model: facebook/nllb-200-distilled-600M
+src_lang: eng_Latn        # languages NLLB does not know use the English source token
+tgt_lang: eng_Latn
+igt_format: slash
+max_source_length: 1024   # the longest full-IGT input has 755 tokens, so nothing is cut
+max_target_length: 256
+
+num_train_epochs: 20
+learning_rate: 5.0e-5
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 0.01
+max_grad_norm: 1.0
+train_batch_size: 4       # x 8 accumulation steps = an effective batch of 32
+gradient_accumulation_steps: 8
+precision: fp16
+
+num_beams: 1
+max_new_tokens: 256
+eval_validation_every_epoch: true
+eval_at_start: true
+test_eval_epochs: [0, 1, 2, 5, 10, 20]
+save_model: false

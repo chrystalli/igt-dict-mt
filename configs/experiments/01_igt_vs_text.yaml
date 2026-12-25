@@ -1,0 +1,8 @@
+phase: '1'
+title: igt vs text
+defaults: {}
+grids:
+- name: p1_c0_vs_c3
+  languages: [akan, warlpiri, hausa, japhug]
+  conditions: [c0_text, c3_full_igt]
+  seeds: [1, 2, 3]

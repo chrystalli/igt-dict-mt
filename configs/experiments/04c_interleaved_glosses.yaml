@@ -1,0 +1,24 @@
+phase: 4c
+title: interleaved glosses
+defaults:
+  direction: from_english
+  tgt_lang: new
+  max_target_length: 512
+  max_new_tokens: 512
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+  char_map: true
+grids:
+- name: interleaved_gloss
+  languages: [japhug]
+  conditions: [r13_interleaved_gloss]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+- name: interleaved_gloss
+  languages: [sanzhi]
+  conditions: [r4_minority_gloss, r13_interleaved_gloss]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]

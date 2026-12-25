@@ -1,0 +1,130 @@
+phase: 6c
+title: three more dictionaries
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: pd2_rates_from_english
+  languages: [palula, fwe, ulwa]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2_rates_to_english
+  languages: [palula, fwe, ulwa]
+  conditions: [c0_text, c7_dict_stems]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2_rates_to_english
+  languages: [fwe]
+  conditions: [c0_text]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.003]
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2_palula_src_urd
+  languages: [palula]
+  conditions: [c0_text]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {src_lang: urd_Arab}
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2_rates_from_english
+  languages: [palula, fwe]
+  conditions: [r7_english_dict, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2_rates_from_english
+  languages: [palula, fwe, ulwa]
+  conditions: [r0_english]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2_rates_from_english
+  languages: [ulwa]
+  conditions: [r7_english_dict, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2_rates_to_english
+  languages: [fwe]
+  conditions: [c0_text]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  per_language:
+    fwe: {char_map: true}
+- name: pd2_rates_to_english
+  languages: [fwe]
+  conditions: [c2_lexical, c7_dict_stems, c10_pub_stems, c11_pub_c7_stems, c12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2_rates_to_english
+  languages: [palula, ulwa]
+  conditions: [c0_text, c2_lexical, c7_dict_stems, c10_pub_stems, c11_pub_c7_stems, c12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2fix_from_english
+  languages: [palula, fwe]
+  conditions: [r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2fix_from_english
+  languages: [ulwa]
+  conditions: [r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}
+- name: pd2fix_to_english
+  languages: [palula, fwe, ulwa]
+  conditions: [c10_pub_stems, c11_pub_c7_stems, c12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  per_language:
+    palula: {char_map: true}
+    fwe: {char_map: true}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this code, please cite it as below.
+type: software
+title: "igt-dict-mt: Machine translation for low-resource languages using interlinear glossed text, dictionaries and example sentences"
+authors:
+  - family-names: Li
+    given-names: Crystal
+version: 1.0.0
+repository-code: https://github.com/chrystalli/igt-dict-mt
+license: Apache-2.0

@@ -1,0 +1,362 @@
+phase: 6d
+title: dictionary examples
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: dictex_cv_kalamang_from_ex_f1
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f1, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_ex_f2
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f2, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_ex_f3
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f3, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_ex_f4
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f4, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_ex_f5
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f5, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_orig_f1
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f1, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_orig_f2
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f2, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_orig_f3
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f3, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_orig_f4
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f4, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_from_orig_f5
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f5, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_cv_kalamang_to_ex_f1
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f1, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_ex_f2
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f2, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_ex_f3
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f3, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_ex_f4
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f4, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_ex_f5
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_cv/kalamang/f5, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_orig_f1
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f1, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_orig_f2
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f2, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_orig_f3
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f3, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_orig_f4
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f4, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_cv_kalamang_to_orig_f5
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/cv/kalamang/f5, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_kalamang_from_ex
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_kalamang_from_orig
+  languages: [kalamang]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_kalamang_from_steps
+  languages: [kalamang]
+  conditions: [r0_english]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 60, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+- name: dictex_kalamang_to_ex
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_kalamang_to_orig
+  languages: [kalamang]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_kalamang_to_steps
+  languages: [kalamang]
+  conditions: [c0_text]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 60}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+- name: dictex_palula_from_ex
+  languages: [palula]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.001}
+- name: dictex_palula_from_ex_notext
+  languages: [palula]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_notext, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.001}
+- name: dictex_palula_from_orig
+  languages: [palula]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.001}
+- name: dictex_palula_from_steps
+  languages: [palula]
+  conditions: [r0_english]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 61, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+- name: dictex_palula_to_c7
+  languages: [palula]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20, char_map: true}
+  per_condition:
+    c7_dict_stems: {learning_rate: 0.0003}
+- name: dictex_palula_to_c7x
+  languages: [palula]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_glossed, num_train_epochs: 20, char_map: true}
+  per_condition:
+    c7_dict_stems: {learning_rate: 0.0003}
+- name: dictex_palula_to_c7x_notext
+  languages: [palula]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_glossed_notext, num_train_epochs: 20, char_map: true}
+  per_condition:
+    c7_dict_stems: {learning_rate: 0.0003}
+- name: dictex_palula_to_ex
+  languages: [palula]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex, num_train_epochs: 20, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0003}
+- name: dictex_palula_to_ex_notext
+  languages: [palula]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex_notext, num_train_epochs: 20, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0003}
+- name: dictex_palula_to_orig
+  languages: [palula]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0003}
+- name: dictex_palula_to_steps
+  languages: [palula]
+  conditions: [c0_text]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 61, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+- name: dictex_sanzhi_from_ex
+  languages: [sanzhi]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_sanzhi_from_orig
+  languages: [sanzhi]
+  conditions: [r0_english, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: dictex_sanzhi_from_steps
+  languages: [sanzhi]
+  conditions: [r0_english]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 51, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+- name: dictex_sanzhi_to_ex
+  languages: [sanzhi]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex, num_train_epochs: 20, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_sanzhi_to_orig
+  languages: [sanzhi]
+  conditions: [c0_text, c11_pub_c7_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c11_pub_c7_stems: {learning_rate: 0.0001}
+- name: dictex_sanzhi_to_steps
+  languages: [sanzhi]
+  conditions: [c0_text]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 51, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}

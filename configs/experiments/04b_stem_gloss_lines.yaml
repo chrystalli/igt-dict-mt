@@ -1,0 +1,86 @@
+phase: 4b
+title: stem gloss lines
+defaults: {direction: from_english, tgt_lang: new}
+grids:
+- name: minority_gloss_only
+  languages: [warlpiri, japhug]
+  conditions: [r17_minority_gloss_only]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides:
+    max_target_length: 512
+    max_new_tokens: 512
+    eval_at_start: false
+    validation_eval_epochs: [5, 10, 15, -1]
+    test_eval_epochs: [-1]
+  per_language:
+    japhug: {char_map: true}
+- name: minority_gloss_only_sanzhi
+  languages: [sanzhi]
+  conditions: [r4_minority_gloss, r17_minority_gloss_only]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    max_target_length: 512
+    max_new_tokens: 512
+    eval_at_start: false
+    validation_eval_epochs: [5, 10, 15, -1]
+    test_eval_epochs: [-1]
+    char_map: true
+- name: r4_minority_gloss
+  languages: [warlpiri, japhug]
+  conditions: [r4_minority_gloss]
+  seeds: [1, 2, 3]
+  overrides: {max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    japhug: {char_map: true}
+- name: r8_two_step
+  languages: [warlpiri, japhug]
+  conditions: [r8_two_step]
+  seeds: [1, 2, 3]
+  overrides: {max_target_length: 1024, max_new_tokens: 1024}
+  per_language:
+    japhug: {char_map: true, train_batch_size: 2, gradient_accumulation_steps: 16}
+- name: tuned_reverse_gloss
+  languages: [warlpiri, japhug]
+  conditions: [r3_english_gloss, r4_minority_gloss]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides:
+    max_target_length: 512
+    max_new_tokens: 512
+    eval_at_start: false
+    validation_eval_epochs: [5, 10, 15, -1]
+    test_eval_epochs: [-1]
+  per_language:
+    japhug: {char_map: true}
+- name: tuned_two_step_japhug
+  languages: [japhug]
+  conditions: [r8_two_step]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    max_target_length: 1024
+    max_new_tokens: 1024
+    char_map: true
+    train_batch_size: 2
+    gradient_accumulation_steps: 16
+    eval_at_start: false
+    validation_eval_epochs: [5, 10, 15, -1]
+    test_eval_epochs: [-1]
+- name: tuned_two_step_warlpiri
+  languages: [warlpiri]
+  conditions: [r8_two_step]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides:
+    max_target_length: 1024
+    max_new_tokens: 1024
+    eval_at_start: false
+    validation_eval_epochs: [5, 10, 15, -1]
+    test_eval_epochs: [-1]

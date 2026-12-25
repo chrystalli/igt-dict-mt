@@ -1,0 +1,3 @@
+# About 43 GB of a 96 GB GPU.
+model: facebook/nllb-200-distilled-1.3B
+gpu_memory_fraction: 0.45

@@ -1,0 +1,354 @@
+{
+ "beami": {
+  "file": "beo-beo.txt",
+  "glottocode": "beam1240",
+  "licence": "CC BY-SA 4.0",
+  "verses": 29723,
+  "nt_verses": 7890,
+  "merged_verse_ranges": 559,
+  "dropped": {
+   "english_empty": 8,
+   "range_without_verse": 1
+  },
+  "words": 805256,
+  "word_types": 26203,
+  "words_with_lost_letter": 14955,
+  "words_with_lost_letter_share": 0.0186,
+  "lost_letters": {
+   "“": {
+    "name": "LEFT DOUBLE QUOTATION MARK",
+    "word_tokens": 6096
+   },
+   "”": {
+    "name": "RIGHT DOUBLE QUOTATION MARK",
+    "word_tokens": 5741
+   },
+   "‘": {
+    "name": "LEFT SINGLE QUOTATION MARK",
+    "word_tokens": 2526
+   },
+   "’": {
+    "name": "RIGHT SINGLE QUOTATION MARK",
+    "word_tokens": 2419
+   },
+   "–": {
+    "name": "EN DASH",
+    "word_tokens": 3
+   }
+  },
+  "non_ascii_characters": {
+   "“ U+201C LEFT DOUBLE QUOTATION MARK": 6096,
+   "” U+201D RIGHT DOUBLE QUOTATION MARK": 5741,
+   "‘ U+2018 LEFT SINGLE QUOTATION MARK": 2526,
+   "’ U+2019 RIGHT SINGLE QUOTATION MARK": 2419,
+   "– U+2013 EN DASH": 3
+  },
+  "char_map": {
+   "map": {
+    "“ (U+201C)": "「 (U+300C)",
+    "” (U+201D)": "」 (U+300D)",
+    "‘ (U+2018)": "『 (U+300E)",
+    "’ (U+2019)": "』 (U+300F)",
+    "– (U+2013)": "― (U+2015)"
+   },
+   "known_losses": []
+  },
+  "nt_best_possible": {
+   "n": 7890,
+   "without_map": {
+    "references_with_every_letter": 5276,
+    "lost_letters": {
+     "“": 2000,
+     "”": 1945,
+     "‘": 500,
+     "’": 494,
+     "–": 1
+    },
+    "best_chrfpp": 98.5,
+    "best_bleu": 96.99
+   },
+   "with_map": {
+    "references_with_every_letter": 7890,
+    "lost_letters": {},
+    "best_chrfpp": 100.0,
+    "best_bleu": 100.0
+   }
+  },
+  "nt_tokens_per_verse": {
+   "target": {
+    "median": 53.0,
+    "p95": 100,
+    "max": 265
+   },
+   "english": {
+    "median": 29.0,
+    "p95": 50,
+    "max": 161
+   }
+  },
+  "nt_target_tokens_per_word": 2.13
+ },
+ "kamano": {
+  "file": "kbq-kbq.txt",
+  "glottocode": "kama1370",
+  "licence": "CC BY-SA 4.0",
+  "verses": 30950,
+  "nt_verses": 7944,
+  "merged_verse_ranges": 12,
+  "dropped": {
+   "english_empty": 6
+  },
+  "words": 670677,
+  "word_types": 78758,
+  "words_with_lost_letter": 0,
+  "words_with_lost_letter_share": 0.0,
+  "lost_letters": {},
+  "non_ascii_characters": {},
+  "char_map": null,
+  "nt_best_possible": {
+   "n": 7944,
+   "without_map": {
+    "references_with_every_letter": 7944,
+    "lost_letters": {},
+    "best_chrfpp": 100.0,
+    "best_bleu": 100.0
+   }
+  },
+  "nt_tokens_per_verse": {
+   "target": {
+    "median": 54.0,
+    "p95": 97,
+    "max": 177
+   },
+   "english": {
+    "median": 28.0,
+    "p95": 50,
+    "max": 87
+   }
+  },
+  "nt_target_tokens_per_word": 2.96
+ },
+ "achi": {
+  "file": "acr-acrNNT.txt",
+  "glottocode": "achi1256",
+  "licence": "CC BY-ND 4.0",
+  "verses": 7948,
+  "nt_verses": 7948,
+  "merged_verse_ranges": 1,
+  "dropped": {
+   "english_empty": 8
+  },
+  "words": 238940,
+  "word_types": 13961,
+  "words_with_lost_letter": 4783,
+  "words_with_lost_letter_share": 0.02,
+  "lost_letters": {
+   "—": {
+    "name": "EM DASH",
+    "word_tokens": 2240
+   },
+   "»": {
+    "name": "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK",
+    "word_tokens": 1160
+   },
+   "«": {
+    "name": "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK",
+    "word_tokens": 563
+   },
+   "“": {
+    "name": "LEFT DOUBLE QUOTATION MARK",
+    "word_tokens": 456
+   },
+   "”": {
+    "name": "RIGHT DOUBLE QUOTATION MARK",
+    "word_tokens": 456
+   }
+  },
+  "non_ascii_characters": {
+   "ꞌ U+A78C LATIN SMALL LETTER SALTILLO": 95423,
+   "— U+2014 EM DASH": 2240,
+   "ú U+00FA LATIN SMALL LETTER U WITH ACUTE": 1771,
+   "» U+00BB RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK": 1160,
+   "¿ U+00BF INVERTED QUESTION MARK": 957,
+   "á U+00E1 LATIN SMALL LETTER A WITH ACUTE": 846,
+   "« U+00AB LEFT-POINTING DOUBLE ANGLE QUOTATION MARK": 563,
+   "“ U+201C LEFT DOUBLE QUOTATION MARK": 456,
+   "” U+201D RIGHT DOUBLE QUOTATION MARK": 456,
+   "¡ U+00A1 INVERTED EXCLAMATION MARK": 384,
+   "é U+00E9 LATIN SMALL LETTER E WITH ACUTE": 367,
+   "ó U+00F3 LATIN SMALL LETTER O WITH ACUTE": 356,
+   "í U+00ED LATIN SMALL LETTER I WITH ACUTE": 313,
+   "É U+00C9 LATIN CAPITAL LETTER E WITH ACUTE": 22,
+   "ñ U+00F1 LATIN SMALL LETTER N WITH TILDE": 7,
+   "Ú U+00DA LATIN CAPITAL LETTER U WITH ACUTE": 2,
+   "Á U+00C1 LATIN CAPITAL LETTER A WITH ACUTE": 2
+  },
+  "char_map": {
+   "map": {
+    "“ (U+201C)": "「 (U+300C)",
+    "” (U+201D)": "」 (U+300D)",
+    "« (U+00AB)": "『 (U+300E)",
+    "» (U+00BB)": "』 (U+300F)",
+    "— (U+2014)": "― (U+2015)"
+   },
+   "known_losses": []
+  },
+  "nt_best_possible": {
+   "n": 7948,
+   "without_map": {
+    "references_with_every_letter": 5234,
+    "lost_letters": {
+     "—": 2240,
+     "»": 1160,
+     "«": 563,
+     "“": 456,
+     "”": 456
+    },
+    "best_chrfpp": 98.37,
+    "best_bleu": 96.07
+   },
+   "with_map": {
+    "references_with_every_letter": 7948,
+    "lost_letters": {},
+    "best_chrfpp": 100.0,
+    "best_bleu": 100.0
+   }
+  },
+  "nt_tokens_per_verse": {
+   "target": {
+    "median": 65.0,
+    "p95": 121,
+    "max": 221
+   },
+   "english": {
+    "median": 28.0,
+    "p95": 50,
+    "max": 87
+   }
+  },
+  "nt_target_tokens_per_word": 2.3
+ },
+ "western_apache": {
+  "file": "apw-apwNT.txt",
+  "glottocode": "west2615",
+  "licence": "CC BY-ND 4.0",
+  "verses": 7945,
+  "nt_verses": 7945,
+  "merged_verse_ranges": 3,
+  "dropped": {
+   "english_empty": 7
+  },
+  "words": 137510,
+  "word_types": 25265,
+  "words_with_lost_letter": 59342,
+  "words_with_lost_letter_share": 0.4315,
+  "lost_letters": {
+   "’": {
+    "name": "RIGHT SINGLE QUOTATION MARK",
+    "word_tokens": 58852
+   },
+   "ǫ": {
+    "name": "LATIN SMALL LETTER O WITH OGONEK",
+    "word_tokens": 1639
+   },
+   "Ṉ": {
+    "name": "LATIN CAPITAL LETTER N WITH LINE BELOW",
+    "word_tokens": 2
+   },
+   "—": {
+    "name": "EM DASH",
+    "word_tokens": 1
+   },
+   "ǵ": {
+    "name": "LATIN SMALL LETTER G WITH ACUTE",
+    "word_tokens": 1
+   },
+   "Ǫ": {
+    "name": "LATIN CAPITAL LETTER O WITH OGONEK",
+    "word_tokens": 1
+   }
+  },
+  "non_ascii_characters": {
+   "’ U+2019 RIGHT SINGLE QUOTATION MARK": 75918,
+   "í U+00ED LATIN SMALL LETTER I WITH ACUTE": 60772,
+   "á U+00E1 LATIN SMALL LETTER A WITH ACUTE": 35829,
+   "ł U+0142 LATIN SMALL LETTER L WITH STROKE": 25235,
+   "į U+012F LATIN SMALL LETTER I WITH OGONEK": 18830,
+   "é U+00E9 LATIN SMALL LETTER E WITH ACUTE": 15612,
+   "ą U+0105 LATIN SMALL LETTER A WITH OGONEK": 15262,
+   "ṉ U+1E49 LATIN SMALL LETTER N WITH LINE BELOW": 14902,
+   "́ U+0301 COMBINING ACUTE ACCENT": 9439,
+   "ń U+0144 LATIN SMALL LETTER N WITH ACUTE": 6944,
+   "ú U+00FA LATIN SMALL LETTER U WITH ACUTE": 5873,
+   "ǫ U+01EB LATIN SMALL LETTER O WITH OGONEK": 3606,
+   "ó U+00F3 LATIN SMALL LETTER O WITH ACUTE": 3461,
+   "Á U+00C1 LATIN CAPITAL LETTER A WITH ACUTE": 2372,
+   "ę U+0119 LATIN SMALL LETTER E WITH OGONEK": 963,
+   "Ł U+0141 LATIN CAPITAL LETTER L WITH STROKE": 292,
+   "Í U+00CD LATIN CAPITAL LETTER I WITH ACUTE": 111,
+   "‐ U+2010 HYPHEN": 84,
+   "ý U+00FD LATIN SMALL LETTER Y WITH ACUTE": 58,
+   "É U+00C9 LATIN CAPITAL LETTER E WITH ACUTE": 46,
+   "Ą U+0104 LATIN CAPITAL LETTER A WITH OGONEK": 16,
+   "Ó U+00D3 LATIN CAPITAL LETTER O WITH ACUTE": 11,
+   "Ń U+0143 LATIN CAPITAL LETTER N WITH ACUTE": 6,
+   "Į U+012E LATIN CAPITAL LETTER I WITH OGONEK": 5,
+   "Ṉ U+1E48 LATIN CAPITAL LETTER N WITH LINE BELOW": 2,
+   "ė U+0117 LATIN SMALL LETTER E WITH DOT ABOVE": 2,
+   "ṅ U+1E45 LATIN SMALL LETTER N WITH DOT ABOVE": 1,
+   "ż U+017C LATIN SMALL LETTER Z WITH DOT ABOVE": 1,
+   "ų U+0173 LATIN SMALL LETTER U WITH OGONEK": 1,
+   "Ú U+00DA LATIN CAPITAL LETTER U WITH ACUTE": 1,
+   "— U+2014 EM DASH": 1,
+   "ǵ U+01F5 LATIN SMALL LETTER G WITH ACUTE": 1,
+   "ọ U+1ECD LATIN SMALL LETTER O WITH DOT BELOW": 1,
+   "Ǫ U+01EA LATIN CAPITAL LETTER O WITH OGONEK": 1
+  },
+  "char_map": {
+   "map": {
+    "’ (U+2019)": "ʼ (U+02BC)",
+    "ǫ (U+01EB)": "ő (U+0151)",
+    "Ǫ (U+01EA)": "Ő (U+0150)",
+    "Ṉ (U+1E48)": "Ň (U+0147)",
+    "ǵ (U+01F5)": "ǧ (U+01E7)",
+    "— (U+2014)": "― (U+2015)"
+   },
+   "known_losses": []
+  },
+  "nt_best_possible": {
+   "n": 7945,
+   "without_map": {
+    "references_with_every_letter": 32,
+    "lost_letters": {
+     "’": 75918,
+     "ǫ": 2184,
+     "Ṉ": 2,
+     "—": 1,
+     "ǵ": 1,
+     "Ǫ": 1
+    },
+    "best_chrfpp": 69.91,
+    "best_bleu": 31.25
+   },
+   "with_map": {
+    "references_with_every_letter": 7945,
+    "lost_letters": {},
+    "best_chrfpp": 100.0,
+    "best_bleu": 100.0
+   }
+  },
+  "nt_tokens_per_verse": {
+   "target": {
+    "median": 69,
+    "p95": 132,
+    "max": 229
+   },
+   "english": {
+    "median": 28,
+    "p95": 50,
+    "max": 87
+   }
+  },
+  "nt_target_tokens_per_word": 4.26
+ }
+}

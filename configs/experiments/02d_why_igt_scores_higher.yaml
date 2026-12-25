@@ -1,0 +1,22 @@
+phase: 2d
+title: why igt scores higher
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: why_shuffled
+  languages: [warlpiri, japhug]
+  conditions: [r3_shuffled_gloss]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    japhug: {char_map: true}
+- name: why_stems
+  languages: [warlpiri, japhug]
+  conditions: [c8_gold_seen, c9_gold_unseen]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]

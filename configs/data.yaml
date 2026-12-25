@@ -1,0 +1,12 @@
+# How data/splits/ is built (igt-dict-mt build-splits). Changing any value here
+# changes the splits: rebuild, commit the new files, and start new runs.
+hf_dataset: lecslab/glosslm-corpus-split
+hf_revision: d6323debae1ddb6724b281331151991ba3abae8d   # hub commit the cached copy came from
+hf_split: train          # the four main languages occur only in GlossLM's train split
+out_dir: data/splits
+seed: 42
+ratios: [0.8, 0.1, 0.1]
+fuzzy_threshold: 0.9     # SequenceMatcher ratio that links near-duplicates into one group
+drop_ungrammatical: true # drop examples marked *, #, ?, ?? or % (judgement markers)
+require_alignment: true  # drop examples whose words and glosses cannot be paired 1:1
+max_eval_group_frac: 0.05

@@ -1,0 +1,183 @@
+phase: '9'
+title: dictionary from alignments
+defaults:
+  splits_dir: data/cap800
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: cap800_fwe_from_english
+  languages: [fwe]
+  conditions: [r0_english, r7_english_dict, r15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/fwe.json.gz, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r7_english_dict: {learning_rate: 0.001}
+    r15_aligned: {learning_rate: 0.001}
+- name: cap800_fwe_to_english
+  languages: [fwe]
+  conditions: [c0_text, c7_dict_stems, c15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/fwe.json.gz, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.001}
+    c7_dict_stems: {learning_rate: 0.0003}
+    c15_aligned: {learning_rate: 0.0003}
+- name: cap800_japhug_from_english
+  languages: [japhug]
+  conditions: [r0_english, r7_english_dict, r15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/japhug.json.gz, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r7_english_dict: {learning_rate: 0.001}
+    r15_aligned: {learning_rate: 0.001}
+- name: cap800_japhug_to_english
+  languages: [japhug]
+  conditions: [c0_text, c7_dict_stems, c15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/japhug.json.gz}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0003}
+    c15_aligned: {learning_rate: 0.0003}
+- name: cap800_kalamang_from_english
+  languages: [kalamang]
+  conditions: [r0_english, r7_english_dict, r15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/kalamang.json.gz, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r7_english_dict: {learning_rate: 0.0003}
+    r15_aligned: {learning_rate: 0.0003}
+- name: cap800_kalamang_to_english
+  languages: [kalamang]
+  conditions: [c0_text, c7_dict_stems, c15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/kalamang.json.gz}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0001}
+    c15_aligned: {learning_rate: 0.0001}
+- name: cap800_palula_from_english
+  languages: [palula]
+  conditions: [r0_english, r7_english_dict, r15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/palula.json.gz, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r7_english_dict: {learning_rate: 0.001}
+    r15_aligned: {learning_rate: 0.001}
+- name: cap800_palula_to_english
+  languages: [palula]
+  conditions: [c0_text, c7_dict_stems, c15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/palula.json.gz, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0003}
+    c15_aligned: {learning_rate: 0.0003}
+- name: cap800_sanzhi_from_english
+  languages: [sanzhi]
+  conditions: [r0_english, r7_english_dict, r15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/sanzhi.json.gz, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512, char_map: true}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r7_english_dict: {learning_rate: 0.0003}
+    r15_aligned: {learning_rate: 0.0003}
+- name: cap800_sanzhi_to_english
+  languages: [sanzhi]
+  conditions: [c0_text, c7_dict_stems, c15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/sanzhi.json.gz, char_map: true}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0001}
+    c15_aligned: {learning_rate: 0.0001}
+- name: cap800_ulwa_from_english
+  languages: [ulwa]
+  conditions: [r0_english, r7_english_dict, r15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/ulwa.json.gz, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r7_english_dict: {learning_rate: 0.0003}
+    r15_aligned: {learning_rate: 0.0003}
+- name: cap800_ulwa_to_english
+  languages: [ulwa]
+  conditions: [c0_text, c7_dict_stems, c15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/ulwa.json.gz}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0003}
+    c15_aligned: {learning_rate: 0.0003}
+- name: cap800_warlpiri_from_english
+  languages: [warlpiri]
+  conditions: [r0_english, r7_english_dict, r15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/warlpiri.json.gz, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.001}
+    r7_english_dict: {learning_rate: 0.001}
+    r15_aligned: {learning_rate: 0.001}
+- name: cap800_warlpiri_to_english
+  languages: [warlpiri]
+  conditions: [c0_text, c7_dict_stems, c15_aligned]
+  seeds: [1, 2, 3]
+  overrides: {alignments: data/aligned_cap800/warlpiri.json.gz}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c7_dict_stems: {learning_rate: 0.0003}
+    c15_aligned: {learning_rate: 0.0003}
+- name: p3_cap800_fwe_from_english
+  languages: [fwe]
+  conditions: [r16_aligned_two_step]
+  seeds: [1, 2, 3]
+  overrides: {step_links: data/aligned_cap800/fwe.trainlinks.json.gz, direction: from_english, tgt_lang: new, max_target_length: 1024,
+    max_new_tokens: 1024, learning_rate: 0.0003, char_map: true}
+- name: p3_cap800_japhug_from_english
+  languages: [japhug]
+  conditions: [r16_aligned_two_step]
+  seeds: [1, 2, 3]
+  overrides: {step_links: data/aligned_cap800/japhug.trainlinks.json.gz, direction: from_english, tgt_lang: new, max_target_length: 1024,
+    max_new_tokens: 1024, learning_rate: 0.0003, char_map: true}
+- name: p3_cap800_kalamang_from_english
+  languages: [kalamang]
+  conditions: [r16_aligned_two_step]
+  seeds: [1, 2, 3]
+  overrides: {step_links: data/aligned_cap800/kalamang.trainlinks.json.gz, direction: from_english, tgt_lang: new, max_target_length: 1024,
+    max_new_tokens: 1024, learning_rate: 0.001}
+- name: p3_cap800_palula_from_english
+  languages: [palula]
+  conditions: [r16_aligned_two_step]
+  seeds: [1, 2, 3]
+  overrides: {step_links: data/aligned_cap800/palula.trainlinks.json.gz, direction: from_english, tgt_lang: new, max_target_length: 1024,
+    max_new_tokens: 1024, learning_rate: 0.0003, char_map: true}
+- name: p3_cap800_sanzhi_from_english
+  languages: [sanzhi]
+  conditions: [r16_aligned_two_step]
+  seeds: [1, 2, 3]
+  overrides: {step_links: data/aligned_cap800/sanzhi.trainlinks.json.gz, direction: from_english, tgt_lang: new, max_target_length: 1024,
+    max_new_tokens: 1024, learning_rate: 0.0003, char_map: true}
+- name: p3_cap800_ulwa_from_english
+  languages: [ulwa]
+  conditions: [r16_aligned_two_step]
+  seeds: [1, 2, 3]
+  overrides: {step_links: data/aligned_cap800/ulwa.trainlinks.json.gz, direction: from_english, tgt_lang: new, max_target_length: 1024,
+    max_new_tokens: 1024, learning_rate: 0.0003}
+- name: p3_cap800_warlpiri_from_english
+  languages: [warlpiri]
+  conditions: [r16_aligned_two_step]
+  seeds: [1, 2, 3]
+  overrides: {step_links: data/aligned_cap800/warlpiri.trainlinks.json.gz, direction: from_english, tgt_lang: new, max_target_length: 1024,
+    max_new_tokens: 1024, learning_rate: 0.001}

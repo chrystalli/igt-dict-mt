@@ -1,0 +1,54 @@
+phase: 6b
+title: several candidates
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: ctx2_candidates
+  languages: [japhug]
+  conditions: [c12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+- name: ctx2_candidates_from_english
+  languages: [japhug]
+  conditions: [r12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true}
+- name: ctx2_candidates
+  languages: [kalamang]
+  conditions: [c12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0001]
+- name: ctx2_candidates_from_english
+  languages: [kalamang]
+  conditions: [r12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+- name: ctx2_candidates
+  languages: [sanzhi]
+  conditions: [c12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0001]
+  overrides: {char_map: true}
+- name: ctx2_candidates_from_english
+  languages: [sanzhi]
+  conditions: [r12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true}
+- name: ctx3_chosen
+  languages: [fwe]
+  conditions: [c14_chosen]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {char_map: true, choices: experiments/ctx3/choices/choices.gemma4-31b.fwe.to_english*.jsonl}

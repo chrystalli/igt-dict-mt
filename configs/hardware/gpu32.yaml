@@ -1,0 +1,5 @@
+# One GPU with about 32 GB, also driving a display. Changes no training setting.
+eval_batch_size: 8
+gpu_memory_fraction: 0.7      # a run that needs more stops with an error instead of freezing the display
+dataloader_num_workers: 0
+progress_bars: false

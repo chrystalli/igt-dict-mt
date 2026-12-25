@@ -1,0 +1,71 @@
+phase: 6e
+title: dictionary examples teop
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: dictex_teop_rates_from
+  languages: [teop]
+  conditions: [r0_english, r10_english_pub]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+- name: dictex_teop_rates_to
+  languages: [teop]
+  conditions: [c0_text, c10_pub_stems]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20}
+- name: dictex_teop_from_ex
+  languages: [teop]
+  conditions: [r0_english, r10_english_pub]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r10_english_pub: {learning_rate: 0.0003}
+- name: dictex_teop_from_orig
+  languages: [teop]
+  conditions: [r0_english, r10_english_pub]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r10_english_pub: {learning_rate: 0.0003}
+- name: dictex_teop_from_steps
+  languages: [teop]
+  conditions: [r0_english]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 145, direction: from_english, tgt_lang: new, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+- name: dictex_teop_to_ex
+  languages: [teop]
+  conditions: [c0_text, c10_pub_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/dictex, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c10_pub_stems: {learning_rate: 0.0001}
+- name: dictex_teop_to_orig
+  languages: [teop]
+  conditions: [c0_text, c10_pub_stems]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 20}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}
+    c10_pub_stems: {learning_rate: 0.0001}
+- name: dictex_teop_to_steps
+  languages: [teop]
+  conditions: [c0_text]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/splits, num_train_epochs: 145}
+  per_condition:
+    c0_text: {learning_rate: 0.0003}

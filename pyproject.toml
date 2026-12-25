@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "igt-dict-mt"
+version = "1.0.0"
+description = "Machine translation for low-resource languages using interlinear glossed text (IGT), dictionaries and example sentences"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Crystal Li" }]
+# Lower bounds; requirements.txt pins the versions the experiments used.
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.31",
+    "datasets>=2.14",
+    "sacrebleu>=2.3",
+    "sentencepiece>=0.1.99",
+    "accelerate>=0.21",
+    "pyyaml>=6.0",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+igt-dict-mt = "igt_dict_mt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

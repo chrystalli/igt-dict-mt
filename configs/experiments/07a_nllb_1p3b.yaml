@@ -1,0 +1,123 @@
+phase: 7a
+title: nllb 1p3b
+defaults:
+  eval_at_start: false
+  test_eval_epochs: [-1]
+grids:
+- name: p7_1p3b_sweep
+  model: 1.3B
+  languages: [warlpiri, japhug]
+  conditions: [c0_text, c3_full_igt]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides:
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: p7_1p3b_sweep_from_english
+  model: 1.3B
+  languages: [warlpiri, japhug]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    max_target_length: 512
+    max_new_tokens: 512
+    validation_eval_epochs: [5, 10, 15, -1]
+  per_language:
+    japhug: {char_map: true}
+- name: p7_1p3b_sweep
+  model: 1.3B
+  languages: [warlpiri]
+  conditions: [c0_text]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.003]
+  overrides:
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: p7_1p3b_sweep
+  model: 1.3B
+  languages: [japhug]
+  conditions: [c0_text, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: p7_1p3b_sweep_from_english
+  model: 1.3B
+  languages: [japhug]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    max_target_length: 512
+    max_new_tokens: 512
+    validation_eval_epochs: [5, 10, 15, -1]
+    char_map: true
+- name: p7_1p3b_sweep_from_english
+  model: 1.3B
+  languages: [japhug]
+  conditions: [r8_two_step]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    max_target_length: 1024
+    max_new_tokens: 1024
+    validation_eval_epochs: [5, 10, 15, 20, 25, -1]
+    char_map: true
+    num_train_epochs: 30
+    train_batch_size: 2
+    gradient_accumulation_steps: 16
+- name: p7_1p3b_sweep
+  model: 1.3B
+  languages: [warlpiri]
+  conditions: [c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0001]
+  overrides:
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: p7_1p3b_sweep
+  model: 1.3B
+  languages: [warlpiri]
+  conditions: [c0_text]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides:
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: p7_1p3b_sweep_from_english
+  model: 1.3B
+  languages: [warlpiri]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    max_target_length: 512
+    max_new_tokens: 512
+    validation_eval_epochs: [5, 10, 15, -1]
+- name: p7_1p3b_sweep_from_english
+  model: 1.3B
+  languages: [warlpiri]
+  conditions: [r8_two_step]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides:
+    direction: from_english
+    tgt_lang: new
+    max_target_length: 1024
+    max_new_tokens: 1024
+    validation_eval_epochs: [5, 10, 15, -1]

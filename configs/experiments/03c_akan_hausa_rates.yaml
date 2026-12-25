@@ -1,0 +1,82 @@
+phase: 3c
+title: akan hausa rates
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: p3c_rates_akan_hausa
+  languages: [akan, hausa]
+  conditions: [c0_text, c2_lexical, c3_full_igt, c7_dict_stems]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+- name: p3c_rates_high_akan
+  languages: [akan]
+  conditions: [c0_text]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.003]
+- name: p3c_rates_high_hausa
+  languages: [hausa]
+  conditions: [c7_dict_stems]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.003]
+- name: p3c_borrowed_akan
+  languages: [akan]
+  conditions: [c4_gloss_only, c5_grammar_only, c6_placeholders]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0001]
+- name: p3c_seeds_akan
+  languages: [akan]
+  conditions: [c2_lexical, c7_dict_stems]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.0003]
+- name: p3c_seeds_akan_c0
+  languages: [akan]
+  conditions: [c0_text]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.001]
+- name: p3c_seeds_akan_c3
+  languages: [akan]
+  conditions: [c3_full_igt]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.0001]
+- name: p3c_seeds_hausa
+  languages: [hausa]
+  conditions: [c0_text, c2_lexical]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.0003]
+- name: p3c_seeds_hausa_c7
+  languages: [hausa]
+  conditions: [c7_dict_stems]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.001]
+- name: p3c_segmented_akan
+  languages: [akan]
+  conditions: [c0_text, c1_segmented]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {subset: segmented}
+- name: p3c_segmented_akan_c3
+  languages: [akan]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0001]
+  overrides: {subset: segmented}
+- name: p3c_segmented_hausa
+  languages: [hausa]
+  conditions: [c0_text, c1_segmented]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {subset: segmented}

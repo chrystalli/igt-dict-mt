@@ -1,0 +1,94 @@
+phase: 5a
+title: new projects
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: p3_lr_sweep_focus2
+  languages: [beami, kamano, achi, western_apache]
+  conditions: [c0_text, c3_full_igt]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides: {splits_dir: data/focus2_splits/polygloss}
+  per_language:
+    beami: {char_map: true}
+    achi: {char_map: true}
+    western_apache: {char_map: true}
+  per_condition:
+    c3_full_igt: {splits_dir: data/focus2_splits/polygloss_test_notrans}
+- name: p3_lr_sweep_focus2_from_english
+  languages: [beami, kamano, achi, western_apache]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides: {splits_dir: data/focus2_splits/polygloss, direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    beami: {char_map: true}
+    achi: {char_map: true}
+    western_apache: {char_map: true}
+- name: s_focus2_c3_matched
+  languages: [beami, kamano, achi, western_apache]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {splits_dir: data/focus2_splits/polygloss_notrans}
+  per_language:
+    beami: {char_map: true}
+    achi: {char_map: true}
+    western_apache: {char_map: true}
+- name: s_focus2_ceilings
+  languages: [beami, kamano, achi, western_apache]
+  conditions: [r3_english_gloss, r4_minority_gloss]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/focus2_splits/polygloss, direction: from_english, tgt_lang: new, learning_rate: 0.001, max_target_length: 512,
+    max_new_tokens: 512}
+  per_language:
+    beami: {char_map: true}
+    achi: {char_map: true}
+    western_apache: {char_map: true}
+- name: s_focus2_from_english
+  languages: [kamano, achi, western_apache]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {splits_dir: data/focus2_splits/polygloss, direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    achi: {char_map: true}
+    western_apache: {char_map: true}
+- name: s_focus2_from_english_beami
+  languages: [beami]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/focus2_splits/polygloss, direction: from_english, tgt_lang: new, char_map: true, max_target_length: 512,
+    max_new_tokens: 512}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r7_english_dict: {learning_rate: 0.001}
+- name: s_focus2_to_english
+  languages: [beami, kamano, achi, western_apache]
+  conditions: [c0_text, c7_dict_stems, c3_full_igt]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {splits_dir: data/focus2_splits/polygloss}
+  per_language:
+    beami: {char_map: true}
+    achi: {char_map: true}
+    western_apache: {char_map: true}
+  per_condition:
+    c3_full_igt: {splits_dir: data/focus2_splits/polygloss_test_notrans}
+- name: s_focus2_two_step
+  languages: [beami, kamano, achi, western_apache]
+  conditions: [r8_two_step]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/focus2_splits/polygloss, direction: from_english, tgt_lang: new, learning_rate: 0.001, max_target_length: 1024,
+    max_new_tokens: 1024}
+  per_language:
+    beami: {char_map: true, learning_rate: 0.0003}
+    achi: {char_map: true, train_batch_size: 2, gradient_accumulation_steps: 16}
+    western_apache: {char_map: true, train_batch_size: 2, gradient_accumulation_steps: 16}

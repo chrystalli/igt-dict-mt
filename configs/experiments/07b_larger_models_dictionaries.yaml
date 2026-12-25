@@ -1,0 +1,199 @@
+phase: 7b
+title: larger models dictionaries
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: p7_1p3b_pilot_sweep
+  model: 1.3B
+  languages: [kalamang, sanzhi]
+  conditions: [c0_text, c10_pub_stems]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  per_language:
+    sanzhi: {char_map: true}
+- name: p7_1p3b_pilot_sweep_from_english
+  model: 1.3B
+  languages: [kalamang, sanzhi]
+  conditions: [r0_english, r10_english_pub]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    sanzhi: {char_map: true}
+- name: p7_3p3b_pilot_sweep
+  model: 3.3B
+  languages: [kalamang, sanzhi]
+  conditions: [c0_text, c10_pub_stems]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  per_language:
+    sanzhi: {char_map: true}
+- name: p7_3p3b_pilot_sweep_from_english
+  model: 3.3B
+  languages: [kalamang, sanzhi]
+  conditions: [r0_english, r10_english_pub]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.0001, 0.0003, 0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    sanzhi: {char_map: true}
+- name: p7_1p3b_cv_kalamang_f1
+  model: 1.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f1}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r10_english_pub: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: p7_1p3b_cv_kalamang_f2
+  model: 1.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f2}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r10_english_pub: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: p7_1p3b_cv_kalamang_f3
+  model: 1.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f3}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r10_english_pub: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: p7_1p3b_cv_kalamang_f4
+  model: 1.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f4}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r10_english_pub: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: p7_1p3b_cv_kalamang_f5
+  model: 1.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f5}
+  per_condition:
+    r0_english: {learning_rate: 0.0003}
+    r10_english_pub: {learning_rate: 0.0003}
+    r11_english_pub_r7: {learning_rate: 0.0003}
+- name: p7_1p3b_pilot_sweep
+  model: 1.3B
+  languages: [kalamang, sanzhi]
+  conditions: [c0_text, c10_pub_stems, c12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  per_language:
+    sanzhi: {char_map: true}
+- name: p7_1p3b_pilot_sweep_from_english
+  model: 1.3B
+  languages: [kalamang, sanzhi]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    sanzhi: {char_map: true}
+- name: p7_3p3b_cv_kalamang_f1
+  model: 3.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f1}
+  per_condition:
+    r0_english: {learning_rate: 0.0001}
+    r10_english_pub: {learning_rate: 0.0001}
+    r11_english_pub_r7: {learning_rate: 0.0001}
+- name: p7_3p3b_cv_kalamang_f2
+  model: 3.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f2}
+  per_condition:
+    r0_english: {learning_rate: 0.0001}
+    r10_english_pub: {learning_rate: 0.0001}
+    r11_english_pub_r7: {learning_rate: 0.0001}
+- name: p7_3p3b_cv_kalamang_f3
+  model: 3.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f3}
+  per_condition:
+    r0_english: {learning_rate: 0.0001}
+    r10_english_pub: {learning_rate: 0.0001}
+    r11_english_pub_r7: {learning_rate: 0.0001}
+- name: p7_3p3b_cv_kalamang_f4
+  model: 3.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f4}
+  per_condition:
+    r0_english: {learning_rate: 0.0001}
+    r10_english_pub: {learning_rate: 0.0001}
+    r11_english_pub_r7: {learning_rate: 0.0001}
+- name: p7_3p3b_cv_kalamang_f5
+  model: 3.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, splits_dir: data/cv/kalamang/f5}
+  per_condition:
+    r0_english: {learning_rate: 0.0001}
+    r10_english_pub: {learning_rate: 0.0001}
+    r11_english_pub_r7: {learning_rate: 0.0001}
+- name: p7_3p3b_pilot_sweep_from_english
+  model: 3.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub]
+  seeds: [1]
+  sweep:
+    learning_rate: [3.0e-05]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+- name: p7_3p3b_pilot_sweep
+  model: 3.3B
+  languages: [kalamang, sanzhi]
+  conditions: [c0_text, c10_pub_stems, c12_candidates]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  per_language:
+    sanzhi: {char_map: true}
+- name: p7_3p3b_pilot_sweep_from_english
+  model: 3.3B
+  languages: [kalamang]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+- name: p7_3p3b_pilot_sweep_from_english
+  model: 3.3B
+  languages: [sanzhi]
+  conditions: [r0_english, r10_english_pub, r11_english_pub_r7]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    sanzhi: {char_map: true}

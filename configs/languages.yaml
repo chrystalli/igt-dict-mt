@@ -1,0 +1,177 @@
+# Language registry. Rows are selected by Glottocode, never by language name
+# (a substring match on names would pull in Kita Maninkakan,
+# Paakantyi, Eastern Maninkakan and Peranakan Indonesian).
+#
+# nllb_code: NLLB-200 language code when the language is in NLLB, else null.
+# fallback_src_lang: code used with src_lang=auto when nllb_code is null.
+languages:
+  akan:
+    corpus: glosslm
+    glottocodes: [akan1250]
+    nllb_code: aka_Latn
+    fallback_src_lang: null
+  hausa:
+    corpus: glosslm
+    glottocodes: [haus1257]
+    nllb_code: hau_Latn
+    fallback_src_lang: null
+  warlpiri:
+    corpus: glosslm
+    glottocodes: [warl1254]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+  japhug:
+    corpus: glosslm
+    glottocodes: [japh1234]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    # Letters NLLB's tokenizer cannot write, each swapped for one it keeps; used only by runs
+    # with char_map: true (igt_dict_mt.charmap). Check with: igt-dict-mt check-letters japhug
+    char_map:
+      "ʰ": "ʻ"            # U+02B0 -> U+02BB, the aspiration mark of Wade-Giles (tʻ, kʻ); NFKC would make it h
+      "ʑ": "ź"            # Polish ź is [ʑ]
+      "ʐ": "ż"            # Polish ż is close to [ʐ]
+      "ɴ": "ň"
+      "ɢ": "ğ"
+      "“": "「"
+      "”": "」"
+      "̥": "̊"  # combining ring below -> combining ring above (l̥)
+    char_map_known_losses: ["…"]  # written both as … and ..., so it cannot be swapped back exactly; the tokenizer writes ...
+  # Languages with a published dictionary.
+  # Neither has an NLLB code or an NLLB language in its family. IGT from IMTVault (GlossLM train split); dictionaries
+  # from Dictionaria (CLDF v1.2, CC BY 4.0, data/dictionaries/<language>). Strict reference cleaning (split v2, §0 #21):
+  # Kalamang translations end in archive citations, Sanzhi ones carry notes such as (E), (masc.) and (lit. ...).
+  kalamang:
+    corpus: glosslm
+    glottocodes: [kara1499]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    reference_cleaning: strict
+    dictionary: data/dictionaries/kalamang
+  sanzhi:
+    corpus: glosslm
+    glottocodes: [sanz1248]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    reference_cleaning: strict
+    dictionary: data/dictionaries/sanzhi
+    # Letters NLLB's tokenizer cannot write (15% of words), each swapped for an unused one it keeps; runs with
+    # char_map: true only (igt_dict_mt.charmap). Check with: igt-dict-mt check-letters sanzhi
+    char_map:
+      "ˁ": "ʿ"            # U+02C1 pharyngealisation -> U+02BF modifier left half ring
+      "ˤ": "ʾ"            # U+02E4, a second spelling of the same mark in GlossLM -> U+02BE, so the map stays one to one
+      "ʷ": "°"            # labialisation (k'ʷ)
+      "ʡ": "ɵ"            # epiglottal stop
+      "∅": "ø"            # empty (zero) gender slot
+      "“": "「"
+      "”": "」"
+      "’": "›"
+    char_map_known_losses: ["…"]  # the tokenizer writes ...
+  # More languages with a published dictionary. IGT from IMTVault (GlossLM train split). Translations end in source codes in parentheses
+  # (Palula `(A:CHE070925)`, Fwe `(ZF_Narr13)`): strict_codes drops them, then strict cleaning as above.
+  # Palula has no NLLB code but a related NLLB language (Kashmiri, same Eastern Dardic branch, other script):
+  # results need the cross-lingual controls. Its source line carries constituent brackets and role labels.
+  palula:
+    corpus: glosslm
+    glottocodes: [phal1254]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    reference_cleaning: strict_codes
+    surface_cleaning: [bracket_labels]
+    dictionary: data/dictionaries/palula
+    # Letters NLLB's tokenizer cannot write (4% of words), each swapped for an unused one it keeps; runs with
+    # char_map: true only (igt_dict_mt.charmap). Check with: igt-dict-mt check-letters palula
+    char_map:
+      "ǰ": "ĵ"
+      "–": "―"
+    char_map_known_losses: ["…", "ǽ"]  # the tokenizer writes ...; ǽ occurs in one word
+  # Fwe: no NLLB code; East Bantu is shared with NLLB languages, Botatwe is not. GlossLM's source line is the
+  # grammar's analysed line, with the empty-slot ∅ and the floating high tone H (a subscript in the grammar).
+  fwe:
+    corpus: glosslm
+    glottocodes: [fwee1238]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    reference_cleaning: strict_codes
+    surface_cleaning: [zero_marks, floating_tones]
+    dictionary: data/dictionaries/fwe
+    # Letters NLLB's tokenizer cannot write (0.5% of words); runs with char_map: true only. Check with:
+    # igt-dict-mt check-letters fwe
+    char_map:
+      "ǀ": "ʇ"            # dental click -> turned t, its older IPA letter
+      "’": "ʼ"            # glottal stop written as an apostrophe inside words
+      "̥": "̊"  # combining ring below -> combining ring above, as for Japhug
+    char_map_known_losses: ["ᵍ", "ⁿ", "̢"]  # click accompaniments and a retroflex hook, 9 words in all
+  # Ulwa (Keram family, no NLLB relative; Tok Pisin loans and code-switching). IMTVault rows of
+  # LangSci 372 (Barlow's grammar), selected by id: most carry no Glottocode and some a wrong one.
+  ulwa:
+    corpus: glosslm
+    glottocodes: [yaul1241]
+    glosslm_id_prefixes: [langsci372]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    reference_cleaning: strict_codes
+    surface_cleaning: [bracket_labels]   # words in brackets in the transcription keep their words
+    dictionary: data/dictionaries/ulwa
+  # Teop: no NLLB code, distant from NLLB's
+  # Oceanic languages. Utterances from DoReCo (Mosel, Teop DoReCo dataset, CC BY), not GlossLM; splits by whole texts
+  # from scripts/build_doreco_splits.py, so `igt-dict-mt build-splits` skips it.
+  teop:
+    corpus: doreco
+    glottocodes: [teop1238]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    reference_cleaning: strict
+    dictionary: data/dictionaries/teop
+  limbum:
+    corpus: glosslm
+    glottocodes: [limb1268]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+  # New projects ("focus 2"): eBible New Testaments, no IGT. Splits are verse
+  # references in data/focus2/splits.json; verse text never enters the repository (two texts are
+  # CC BY-ND), so these languages load from an absolute splits_dir outside it. Letter maps from
+  # scripts/focus2_prepare.py (CHAR_MAPS), checked against NLLB's tokenizer on every NT verse.
+  # letters_not_punctuation: characters the language writes as letters, kept at word edges
+  # when gloss lines are built (glosses.minority_stem_gloss).
+  beami:
+    corpus: ebible
+    glottocodes: [beam1240]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    char_map:
+      "“": "「"
+      "”": "」"
+      "‘": "『"
+      "’": "』"
+      "–": "―"
+  kamano:
+    corpus: ebible
+    glottocodes: [kama1370]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    letters_not_punctuation: ["'"]   # inside 4,690 and at the end of 66 training words
+  achi:
+    corpus: ebible
+    glottocodes: [achi1256]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    char_map:
+      "“": "「"
+      "”": "」"
+      "«": "『"
+      "»": "』"
+      "—": "―"
+  western_apache:
+    corpus: ebible
+    glottocodes: [west2615]
+    nllb_code: null
+    fallback_src_lang: eng_Latn
+    letters_not_punctuation: ["’"]   # the glottal stop: inside 4,388 and at the end of 1,784 training words
+    char_map:
+      "’": "ʼ"            # U+2019 -> U+02BC, the standard glottal-stop letter
+      "ǫ": "ő"
+      "Ǫ": "Ő"
+      "Ṉ": "Ň"
+      "ǵ": "ǧ"
+      "—": "―"

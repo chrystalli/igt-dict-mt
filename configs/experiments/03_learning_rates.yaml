@@ -1,0 +1,76 @@
+phase: '3'
+title: learning rates
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: p3_lr_sweep
+  languages: [warlpiri, japhug]
+  conditions: [c0_text, c3_full_igt]
+  seeds: [1]
+  sweep:
+    learning_rate: [3.0e-05, 0.0001, 0.0003]
+- name: p3_lr_sweep_from_english
+  languages: [warlpiri, japhug]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1]
+  sweep:
+    learning_rate: [3.0e-05, 0.0001, 0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    japhug: {char_map: true}
+- name: p3_lr_high
+  languages: [warlpiri, japhug]
+  conditions: [c0_text, c3_full_igt]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.001]
+- name: p3_lr_high_from_english
+  languages: [warlpiri, japhug]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [1]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+  per_language:
+    japhug: {char_map: true}
+- name: p3_seeds
+  languages: [warlpiri, japhug]
+  conditions: [c0_text, c3_full_igt]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.0003]
+- name: p3_seeds_japhug_r0
+  languages: [japhug]
+  conditions: [r0_english]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true}
+- name: p3_seeds_japhug_r7
+  languages: [japhug]
+  conditions: [r7_english_dict]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true}
+- name: p3_seeds_warlpiri_from_english
+  languages: [warlpiri]
+  conditions: [r0_english, r7_english_dict]
+  seeds: [2, 3]
+  sweep:
+    learning_rate: [0.001]
+  overrides: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512}
+- name: p4_bracket_format
+  languages: [warlpiri, japhug]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  overrides: {igt_format: bracket}
+- name: p4_bracket_lr
+  languages: [warlpiri, japhug]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  sweep:
+    learning_rate: [0.0003]
+  overrides: {igt_format: bracket}

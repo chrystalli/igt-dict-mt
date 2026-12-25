@@ -1,0 +1,3 @@
+# About 77 GB of a 96 GB GPU. Trained directly, not distilled.
+model: facebook/nllb-200-3.3B
+gpu_memory_fraction: 0.8

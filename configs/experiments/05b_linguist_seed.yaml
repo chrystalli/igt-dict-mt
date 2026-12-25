@@ -1,0 +1,239 @@
+phase: 5b
+title: linguist seed
+defaults:
+  eval_at_start: false
+  validation_eval_epochs: [5, 10, 15, -1]
+  test_eval_epochs: [-1]
+grids:
+- name: cv_warlpiri_gemma_n100_f1
+  languages: [warlpiri]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/cv/warlpiri/f1/silver/gemma_n100_test_notrans}
+- name: cv_warlpiri_gemma_n100_f2
+  languages: [warlpiri]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/cv/warlpiri/f2/silver/gemma_n100_test_notrans}
+- name: cv_warlpiri_gemma_n100_f3
+  languages: [warlpiri]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/cv/warlpiri/f3/silver/gemma_n100_test_notrans}
+- name: cv_warlpiri_gemma_n100_f4
+  languages: [warlpiri]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/cv/warlpiri/f4/silver/gemma_n100_test_notrans}
+- name: cv_warlpiri_gemma_n100_f5
+  languages: [warlpiri]
+  conditions: [c7_dict_stems]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/cv/warlpiri/f5/silver/gemma_n100_test_notrans}
+- name: s_gold_c3_byt5_full_japhug
+  languages: [japhug]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_nfull_test_notrans}
+- name: s_gold_c3_byt5_full_warlpiri
+  languages: [warlpiri]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_nfull_test_notrans}
+- name: s_gold_c3_gemma_full_japhug
+  languages: [japhug]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_nfull_test_notrans}
+- name: s_gold_c3_gemma_full_warlpiri
+  languages: [warlpiri]
+  conditions: [c3_full_igt]
+  seeds: [1, 2, 3]
+  overrides: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_nfull_test_notrans}
+- name: s_mix_byt5_n100_japhug
+  languages: [japhug]
+  conditions: [r7_english_dict, r4_minority_gloss, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/byt5_n100}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/byt5_n100}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n100_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n100_test_notrans}
+- name: s_mix_byt5_n100_warlpiri
+  languages: [warlpiri]
+  conditions: [r7_english_dict, r4_minority_gloss, r8_two_step, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n100}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n100}
+    r8_two_step: {direction: from_english, tgt_lang: new, max_target_length: 1024, max_new_tokens: 1024, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n100}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n100_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n100_test_notrans}
+- name: s_mix_byt5_n200_japhug
+  languages: [japhug]
+  conditions: [r7_english_dict, r4_minority_gloss, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/byt5_n200}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/byt5_n200}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n200_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n200_test_notrans}
+- name: s_mix_byt5_n200_japhug_r8
+  languages: [japhug]
+  conditions: [r8_two_step]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/silver/splits/byt5_n200, direction: from_english, tgt_lang: new, char_map: true, learning_rate: 0.0003,
+    max_target_length: 1024, max_new_tokens: 1024, train_batch_size: 2, gradient_accumulation_steps: 16}
+- name: s_mix_byt5_n200_warlpiri
+  languages: [warlpiri]
+  conditions: [r7_english_dict, r4_minority_gloss, r8_two_step, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n200}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n200}
+    r8_two_step: {direction: from_english, tgt_lang: new, max_target_length: 1024, max_new_tokens: 1024, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n200}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n200_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n200_test_notrans}
+- name: s_mix_byt5_n50_japhug
+  languages: [japhug]
+  conditions: [r7_english_dict, r4_minority_gloss, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/byt5_n50}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/byt5_n50}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n50_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n50_test_notrans}
+- name: s_mix_byt5_n50_warlpiri
+  languages: [warlpiri]
+  conditions: [r7_english_dict, r4_minority_gloss, r8_two_step, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n50}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n50}
+    r8_two_step: {direction: from_english, tgt_lang: new, max_target_length: 1024, max_new_tokens: 1024, learning_rate: 0.001,
+      splits_dir: data/silver/splits/byt5_n50}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n50_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/byt5_n50_test_notrans}
+- name: s_mix_gemma_n0_japhug
+  languages: [japhug]
+  conditions: [r7_english_dict, r4_minority_gloss, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/gemma_n0}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/gemma_n0}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n0_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n0_test_notrans}
+- name: s_mix_gemma_n0_warlpiri
+  languages: [warlpiri]
+  conditions: [r7_english_dict, r4_minority_gloss, r8_two_step, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n0}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n0}
+    r8_two_step: {direction: from_english, tgt_lang: new, max_target_length: 1024, max_new_tokens: 1024, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n0}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n0_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n0_test_notrans}
+- name: s_mix_gemma_n100_japhug
+  languages: [japhug]
+  conditions: [r7_english_dict, r4_minority_gloss, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/gemma_n100}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/gemma_n100}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n100_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n100_test_notrans}
+- name: s_mix_gemma_n100_warlpiri
+  languages: [warlpiri]
+  conditions: [r7_english_dict, r4_minority_gloss, r8_two_step, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n100}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n100}
+    r8_two_step: {direction: from_english, tgt_lang: new, max_target_length: 1024, max_new_tokens: 1024, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n100}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n100_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n100_test_notrans}
+- name: s_mix_gemma_n200_japhug
+  languages: [japhug]
+  conditions: [r7_english_dict, r4_minority_gloss, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/gemma_n200}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/gemma_n200}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n200_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n200_test_notrans}
+- name: s_mix_gemma_n200_japhug_c
+  languages: [japhug]
+  conditions: [c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n200_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n200_test_notrans}
+- name: s_mix_gemma_n200_japhug_r8
+  languages: [japhug]
+  conditions: [r8_two_step]
+  seeds: [1, 2, 3]
+  overrides: {splits_dir: data/silver/splits/gemma_n200, direction: from_english, tgt_lang: new, char_map: true, learning_rate: 0.0003,
+    max_target_length: 1024, max_new_tokens: 1024, train_batch_size: 2, gradient_accumulation_steps: 16}
+- name: s_mix_gemma_n200_warlpiri
+  languages: [warlpiri]
+  conditions: [r7_english_dict, r4_minority_gloss, r8_two_step, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n200}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n200}
+    r8_two_step: {direction: from_english, tgt_lang: new, max_target_length: 1024, max_new_tokens: 1024, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n200}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n200_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n200_test_notrans}
+- name: s_mix_gemma_n50_japhug
+  languages: [japhug]
+  conditions: [r7_english_dict, r4_minority_gloss, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/gemma_n50}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, char_map: true,
+      learning_rate: 0.001, splits_dir: data/silver/splits/gemma_n50}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n50_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n50_test_notrans}
+- name: s_mix_gemma_n50_warlpiri
+  languages: [warlpiri]
+  conditions: [r7_english_dict, r4_minority_gloss, r8_two_step, c3_full_igt, c7_dict_stems]
+  seeds: [1, 2, 3]
+  per_condition:
+    r7_english_dict: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n50}
+    r4_minority_gloss: {direction: from_english, tgt_lang: new, max_target_length: 512, max_new_tokens: 512, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n50}
+    r8_two_step: {direction: from_english, tgt_lang: new, max_target_length: 1024, max_new_tokens: 1024, learning_rate: 0.001,
+      splits_dir: data/silver/splits/gemma_n50}
+    c3_full_igt: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n50_test_notrans}
+    c7_dict_stems: {learning_rate: 0.0003, splits_dir: data/silver/splits/gemma_n50_test_notrans}
