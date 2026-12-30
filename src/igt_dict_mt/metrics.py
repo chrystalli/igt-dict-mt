@@ -6,12 +6,16 @@ import math
 import random
 from typing import Sequence
 
-from sacrebleu.metrics import BLEU, CHRF
+import numpy as np
+
+# sacrebleu is imported where it is used, so that dictionaries and inputs can be built without it
 
 
 def corpus_scores(hyps: Sequence[str], refs: Sequence[str]) -> dict[str, float]:
     if len(hyps) != len(refs):
         raise ValueError(f"{len(hyps)} hypotheses vs {len(refs)} references")
+    from sacrebleu.metrics import BLEU, CHRF
+
     bleu = BLEU().corpus_score(list(hyps), [list(refs)])
     chrf = CHRF().corpus_score(list(hyps), [list(refs)])
     chrfpp = CHRF(word_order=2).corpus_score(list(hyps), [list(refs)])
@@ -19,11 +23,15 @@ def corpus_scores(hyps: Sequence[str], refs: Sequence[str]) -> dict[str, float]:
 
 
 def sentence_chrfpp(hyps: Sequence[str], refs: Sequence[str]) -> list[float]:
+    from sacrebleu.metrics import CHRF
+
     metric = CHRF(word_order=2)
     return [metric.sentence_score(h, [r]).score for h, r in zip(hyps, refs)]
 
 
 def sentence_bleu(hyps: Sequence[str], refs: Sequence[str]) -> list[float]:
+    from sacrebleu.metrics import BLEU
+
     metric = BLEU(effective_order=True)
     return [metric.sentence_score(h, [r]).score for h, r in zip(hyps, refs)]
 
@@ -66,7 +74,9 @@ def paired_bootstrap(
     n_samples: int = 1000,
     seed: int = 12345,
 ) -> dict[str, float]:
-    """Paired bootstrap resampling (Koehn 2004) of system B minus system A."""
+    """Paired bootstrap resampling (Koehn 2004) of system B minus system A; percentiles as scripts/phase_report.py."""
+    from sacrebleu.metrics import BLEU, CHRF
+
     scorer = {"bleu": BLEU(), "chrf": CHRF(), "chrfpp": CHRF(word_order=2)}[metric]
 
     def score(hyps, rs):
@@ -79,12 +89,12 @@ def paired_bootstrap(
         idx = [rng.randrange(n) for _ in range(n)]
         r = [refs[i] for i in idx]
         deltas.append(score([hyps_b[i] for i in idx], r) - score([hyps_a[i] for i in idx], r))
-    deltas.sort()
     observed = score(hyps_b, refs) - score(hyps_a, refs)
+    low, high = np.percentile(deltas, [2.5, 97.5])
     return {
         "metric": metric,
         "delta": observed,
-        "ci95_low": deltas[int(0.025 * n_samples)],
-        "ci95_high": deltas[int(0.975 * n_samples) - 1],
+        "ci95_low": float(low),
+        "ci95_high": float(high),
         "p_b_not_better": sum(d <= 0 for d in deltas) / n_samples,
     }

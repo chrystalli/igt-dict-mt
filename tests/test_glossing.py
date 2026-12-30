@@ -141,3 +141,19 @@ def test_glossing_jobs_and_prompt():
     assert "Text in Kamano: Ana maka'mo'za\nTranslation in English: None\n\nOutput: " in p
     assert "Translation in English: They ate." in polygloss_prompt("kamano", "Ana", "They  ate.")
     assert spells("Ana maka'mo'za.", "Ana maka'-mo'za") and not spells("Ana maka'mo'za", "Ana")
+
+
+def test_byt5_early_stopping_holds_out_whole_groups():
+    import importlib.util
+    from pathlib import Path
+    from types import SimpleNamespace
+    path = Path(__file__).resolve().parents[1] / "scripts" / "gloss_byt5.py"
+    spec = importlib.util.spec_from_file_location("gloss_byt5", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    alone = [(SimpleNamespace(uid=f"u{i}", group=i), "t") for i in range(20)]
+    assert mod.hold_out(alone) == (alone[:2], alone[2:])
+    pairs = [(SimpleNamespace(uid=f"u{i}", group=i % 5), "t") for i in range(20)]
+    dev, fit = mod.hold_out(pairs)
+    assert dev and fit and len(dev) + len(fit) == 20
+    assert not {e.group for e, _ in dev} & {e.group for e, _ in fit}

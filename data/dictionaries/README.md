@@ -1,4 +1,4 @@
-# Published dictionaries (Dictionaria CLDF v1.2, and one grammar word list in the same tables; CC BY 4.0)
+# Published dictionaries (Dictionaria CLDF v1.2, and two grammar word lists in the same tables; CC BY 4.0)
 
 Used by the published-dictionary inputs (`igt_dict_mt.published`). Only `entries.csv` (headwords, variant and inflected forms) and `senses.csv` (English sense
 descriptions) are kept; the dictionaries' example sentences are not used, since they may repeat the IGT.

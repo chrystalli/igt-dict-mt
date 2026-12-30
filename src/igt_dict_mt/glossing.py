@@ -237,7 +237,10 @@ def gloss_accuracy(pred: Sequence[Example], gold: Sequence[Example]) -> dict:
     """Word, morpheme and stem accuracy of predicted glosses, and segmentation F1, against gold.
 
     Rows are paired by uid. Denominators are gold units: a gold word whose row does not line up
-    word for word with the prediction counts as wrong, and so do its morphemes and stems.
+    word for word with the prediction counts as wrong, and so do its morphemes and stems. Two rules to know when
+    comparing with other work: morphemes are compared by position, so a word predicted with another number of
+    morphemes gets no morpheme credit; and a stem counts as right if its first four letters are (``_stem_match``, the
+    rule used for dictionary stems), so inflected forms match, but so do pairs such as ``star`` and ``start``.
     """
     by_uid = {e.uid: e for e in pred}
     c = Counter()

@@ -422,9 +422,13 @@ def from_english_lists(src: dict, english_word: str) -> dict[str, list[Candidate
 
 CANDIDATE_SEP = " | "
 MAX_CANDIDATES = 3
-# c12/r12 read the sources of c11/r11 (training glosses and the published dictionary), so that c12 - c11 and
-# r12 - r11 measure several ranked candidates against one, with nothing else changed (aligned word pairs
-# add at most 1 point to the ceiling where training glosses exist).
+# c12/r12 read the sources of c11/r11 (training glosses and the published dictionary; aligned word pairs add at most
+# 1 point to the ceiling where training glosses exist). c12 - c11 and r12 - r11 do not isolate the number of
+# candidates, because the first candidate can change too:
+# * ranking: c11/r11 take the first source that has the word, c12/r12 put stems that more sources offer first. In
+#   r11 the training dictionary's shared-prefix matches come after the published dictionary, in r12 before it;
+# * function words, from English only: r12 also skips EN_STOP's auxiliaries, pronouns and particles, which r11 (and r7,
+#   the baseline of r12 where a language has no published dictionary) look up.
 INPUT_ORDER_TO_ENGLISH = ("train_word", "published", "train_stem")
 INPUT_ORDER_FROM_ENGLISH = ("train_word", "published")
 

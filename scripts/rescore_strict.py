@@ -3,8 +3,8 @@
 Three 95% intervals for every comparison, all for the seed mean of (A - B) in test chrF++:
 
 * ``sentence``: the project's reading. Test sentences are resampled with replacement, the
-  same resample for every seed and arm (``default_rng(12345)``, 1000 resamples). Must reproduce the published
-  intervals exactly; the script stops if it does not.
+  same resample for every seed and arm (``default_rng(12345)``, 1000 resamples). This is the published
+  interval, so it is compared with ours (below).
 * ``group``: whole duplicate groups are resampled instead of single sentences (``Example.group``: sentences that
   share a surface form, translation or gloss line, or are near-identical; for cross-validation, groups of the
   fold files). Related test sentences move together, so the interval reflects how many independent items the
@@ -15,7 +15,12 @@ Three 95% intervals for every comparison, all for the seed mean of (A - B) in te
   estimate (a bootstrap over three values understates their spread), so it is reported beside the others.
 
 Reading per interval: ``supported`` = all three seeds agree in sign and the interval excludes 0; ``clears bar``
-= supported, above, and the seed-mean gain is at least 10% of B's seed mean.
+= supported, above, and the seed-mean gain is at least 7% of B's seed mean (``phase_report.BAR``).
+
+The comparisons, the run folders each one reads and our result for each are listed in
+``configs/headline_comparisons.json``. Train those runs first (phases 1, 2c, 3, 3b, 3c, 4b, 5b, 6a and 7a). A comparison whose
+runs are not all there is skipped and named. Models you trained yourself will not give exactly our numbers, so a
+difference is printed and recorded, not treated as an error; ``--exact`` makes it one (for our own outputs).
 
     python scripts/rescore_strict.py --out experiments/rescore
 """
@@ -40,108 +45,22 @@ from igt_dict_mt.io import read_lines  # noqa: E402
 from phase_report import BAR, Stats, ci  # noqa: E402
 
 RUNS = ROOT / "experiments" / "runs"
+COMPARISONS = ROOT / "configs" / "headline_comparisons.json"
 N_BOOT = 1000
 SEEDS = (1, 2, 3)
 
 
 # ---------------------------------------------------------------- headline comparisons and their run folders
-def _p(rel: str) -> Path:
-    rel = rel.replace("\\", "/")
-    return ROOT / rel if rel.startswith("experiments/") else RUNS / rel
-
-
-def from_scores(path: str, lang: str, a: str, b: str) -> tuple[dict, dict]:
-    d = json.loads((ROOT / path).read_text(encoding="utf-8"))
-    runs = d["languages"][lang]["runs"]
-    return ({int(s): [_p(r)] for s, r in runs[a].items()}, {int(s): [_p(r)] for s, r in runs[b].items()})
-
-
-def from_cv(path: str, lang: str, a: str, b: str, folds: int = 5) -> tuple[dict, dict]:
-    arms = json.loads((ROOT / path).read_text(encoding="utf-8"))["arms"]
-
-    def dirs(arm):
-        prefix, cond = arms[arm].rsplit(":", 1)
-        return {s: [ROOT / f"{prefix}_f{k}" / f"{lang}_{cond}_s{s}" for k in range(1, folds + 1)] for s in SEEDS}
-
-    return dirs(a), dirs(b)
-
-
-def by_grids(lang: str, cond: str, lr: str, seed_grids: dict[int, str]) -> dict:
-    suffix = "" if lr == "5e-5" else "_learning_rate" + {"1e-4": "0.0001", "3e-4": "0.0003", "1e-3": "0.001"}[lr]
-    return {s: [RUNS / g / f"{lang}_{cond}_s{s}{suffix}"] for s, g in seed_grids.items()}
-
-
-def p3c(lang: str, cond: str, lr: str, later: str) -> dict:
-    if lr == "5e-5":
-        return by_grids(lang, cond, lr, {1: "p1_c0_vs_c3", 2: "p1_c0_vs_c3", 3: "p1_c0_vs_c3"})
-    return by_grids(lang, cond, lr, {1: "p3c_rates_akan_hausa", 2: later, 3: later})
-
-
-P7 = "experiments/phase7/scores.json"
-PD1 = "experiments/pd1/scores.json"
-
-
 def headline() -> list[dict]:
-    """(section, label, language, published interval source, A runs, B runs)."""
-    out = []
-
-    def add(section, label, lang, a_b, published):
-        a, b = a_b
-        out.append({"section": section, "label": label, "language": lang, "a": a, "b": b, "published": published})
-
-    for lang in ("warlpiri", "japhug"):
-        r0 = "r0_600m_30ep" if lang == "japhug" else "r0_600m"
-        for a, b, label in (("c3_600m", "c0_600m", "full IGT - text-only"),
-                            ("c7_600m", "c0_600m", "dictionary stems - text-only"),
-                            ("r7_600m", "r0_600m", "dictionary - English only"),
-                            ("r8_600m", r0, "line first - English only")):
-            add("600M, tuned rates (into English: c; into the language: r)", label, lang,
-                from_scores(P7, lang, a, b), (P7, lang, f"{a}-{b}"))
-    for lang, c0, c3, c7 in (("akan", ("1e-3", "p3c_seeds_akan_c0"), ("1e-4", "p3c_seeds_akan_c3"),
-                              ("3e-4", "p3c_seeds_akan")),
-                             ("hausa", ("3e-4", "p3c_seeds_hausa"), ("5e-5", None), ("1e-3", "p3c_seeds_hausa_c7"))):
-        base = p3c(lang, "c0_text", *c0)
-        add("Akan and Hausa, tuned rates (Phase 3c)", "full IGT - text-only", lang,
-            (p3c(lang, "c3_full_igt", c3[0], c3[1]), base), ("experiments/phase3c/comparisons.json", lang, "c3_full_igt"))
-        add("Akan and Hausa, tuned rates (Phase 3c)", "dictionary stems - text-only", lang,
-            (p3c(lang, "c7_dict_stems", *c7), base), ("experiments/phase3c/comparisons.json", lang, "c7_dict_stems"))
-    for lang in ("warlpiri", "japhug"):
-        for a, b, label in (("c3_1p3b", "c0_1p3b", "full IGT - text-only"),
-                            ("c7_1p3b", "c0_1p3b", "dictionary stems - text-only"),
-                            ("r7_1p3b", "r0_1p3b", "dictionary - English only"),
-                            ("r8_1p3b", "r0_1p3b", "line first - English only")):
-            add("1.3B pilot", label, lang, from_scores(P7, lang, a, b), (P7, lang, f"{a}-{b}"))
-    for lang in ("kalamang", "sanzhi"):
-        for a, b, label in (("c2", "c0", "gold stems - text-only"),
-                            ("c10", "c0", "published dictionary - text-only"),
-                            ("c11", "c0", "combined dictionary - text-only"),
-                            ("r10", "r0", "published dictionary turned round - English only"),
-                            ("r11", "r0", "combined dictionary - English only")):
-            add("Published dictionaries (step 2)", label, lang, from_scores(PD1, lang, a, b), (PD1, lang, f"{a}-{b}"))
-    add("Cross-validation", "silver dictionary stems (Gemma, 100 seed) - text-only", "warlpiri",
-        from_cv("experiments/cv/warlpiri.json", "warlpiri", "c7_silver", "c0"),
-        ("experiments/cv/warlpiri.json", "warlpiri", "c7_silver-c0"))
-    add("Cross-validation", "dictionary stems - text-only", "warlpiri",
-        from_cv("experiments/cv/warlpiri.json", "warlpiri", "c7_gold", "c0"),
-        ("experiments/cv/warlpiri.json", "warlpiri", "c7_gold-c0"))
-    for a, label in (("r10", "published dictionary turned round - English only"),
-                     ("r11", "combined dictionary - English only")):
-        add("Cross-validation", label, "kalamang", from_cv("experiments/cv/kalamang.json", "kalamang", a, "r0"),
-            ("experiments/cv/kalamang.json", "kalamang", f"{a}-r0"))
-    return out
+    """The listed comparisons, each arm as {seed: [run folders]} (one folder, or one per cross-validation fold)."""
+    listed = json.loads(COMPARISONS.read_text(encoding="utf-8"))
+    return [{**c, **{arm: {int(s): [RUNS / r for r in runs] for s, runs in c[arm].items()} for arm in ("a", "b")}}
+            for c in listed]
 
 
-def published_ci(src) -> tuple[float, list[float]]:
-    path, lang, key = src
-    d = json.loads((ROOT / path).read_text(encoding="utf-8"))
-    if path.endswith("comparisons.json"):
-        c = next(c for c in d if c["language"] == lang and c["split"] == "test" and c["subset"] == "full"
-                 and c["input"] == key and c["base"] == "c0_text")["tuned"]
-    elif "/cv/" in path:
-        c = d["test"]["comparisons"][key]
-    else:
-        c = d["languages"][lang]["splits"]["test"]["comparisons"][key]
-    return c["mean"], c["ci95"]
+def missing_runs(c: dict) -> list[Path]:
+    """The comparison's run folders that hold no test output."""
+    return [d for arm in ("a", "b") for runs in c[arm].values() for d in runs if not list(d.glob("test/hyp.epoch*.txt"))]
 
 
 # ---------------------------------------------------------------- data
@@ -198,7 +117,7 @@ def reading(per_seed: list[float], mean: float, lo: float, hi: float, base: floa
     return {"ci95": [round(lo, 2), round(hi, 2)], "supported": supported, "clears_bar": clears, "class": cls}
 
 
-def score_one(c: dict) -> dict:
+def score_one(c: dict, exact: bool = False) -> dict:
     cv = c["section"] == "Cross-validation"
     outs = {}
     for arm in ("a", "b"):
@@ -245,32 +164,42 @@ def score_one(c: dict) -> dict:
     gsboot = A[rows, sa].mean(1) - B[rows, sb].mean(1)
     gs = reading(per, mean, *ci(gsboot), base)
 
-    pub_mean, pub_ci = published_ci(c["published"])
-    if abs(pub_mean - round(mean, 2)) > 0.011 or [round(x, 2) for x in pub_ci] != sent["ci95"]:
-        raise ValueError(f"{c['label']} {c['language']}: does not reproduce {pub_mean} {pub_ci}; got "
+    pub = c["published"]
+    same = abs(pub["mean"] - round(mean, 2)) <= 0.011 and pub["ci95"] == sent["ci95"]
+    if exact and not same:
+        raise ValueError(f"{c['label']} {c['language']}: does not reproduce {pub['mean']} {pub['ci95']}; got "
                          f"{mean:.2f} {sent['ci95']}")
     multi = sum(1 for u in ids if sum(1 for v in ids if gmap[v] == gmap[u]) > 1)
     return {"section": c["section"], "label": c["label"], "language": c["language"], "n": n, "groups": G,
             "in_shared_groups": multi, "per_seed": [round(x, 2) for x in per], "mean": round(mean, 2),
             "base_mean": round(base, 2), "relative": round(mean / base, 4), "sentence": sent, "group": grp,
-            "group_seed": gs, "runs": {arm: {s: [str(p.relative_to(ROOT)).replace("\\", "/") for p in c[arm][s]]
+            "group_seed": gs, "published": pub, "same_as_published": same, "runs": {arm: {s: [str(p.relative_to(ROOT)).replace("\\", "/") for p in c[arm][s]]
                                              for s in SEEDS} for arm in ("a", "b")}}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", type=Path, default=ROOT / "experiments" / "rescore")
+    ap.add_argument("--exact", action="store_true", help="stop if a result differs from the published one")
     args = ap.parse_args()
-    res = []
+    res, skipped = [], []
     for c in headline():
-        r = score_one(c)
+        if missing := missing_runs(c):
+            skipped.append({"label": c["label"], "language": c["language"], "section": c["section"],
+                            "missing_runs": [str(d.relative_to(ROOT)).replace("\\", "/") for d in missing]})
+            print(f"{c['language']:9} {c['label'][:44]:44} skipped: {len(missing)} runs missing, e.g. "
+                  f"{skipped[-1]['missing_runs'][0]}", flush=True)
+            continue
+        r = score_one(c, args.exact)
         res.append(r)
         print(f"{r['language']:9} {r['label'][:44]:44} {r['mean']:+6.2f} ({r['relative']:+.0%}) n={r['n']:4} g={r['groups']:4} "
               f"| sent {r['sentence']['ci95']} {r['sentence']['class']:15} | grp {r['group']['ci95']} {r['group']['class']:15} "
-              f"| grp+seed {r['group_seed']['ci95']} {r['group_seed']['class']}", flush=True)
+              f"| grp+seed {r['group_seed']['ci95']} {r['group_seed']['class']}"
+              + ("" if r["same_as_published"] else f" | ours: {r['published']['mean']:+.2f} {r['published']['ci95']}"),
+              flush=True)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "strict.json").write_text(json.dumps({"n_bootstrap": N_BOOT, "sentence_rng": 12345, "group_rng": 54321,
-                                                      "bar": BAR, "comparisons": res}, indent=1), encoding="utf-8")
+                                                      "bar": BAR, "comparisons": res, "skipped": skipped}, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

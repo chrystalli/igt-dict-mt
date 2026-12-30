@@ -203,7 +203,8 @@ def main() -> int:
         lang_runs = {c: {s: by_key[(lang, c, s)] for s in seeds if (lang, c, s) in by_key} for c in conditions}
         any_run = next(iter(lang_runs[args.base].values()))
         man = any_run["manifest"]
-        audit = json.loads((ROOT / args.splits_dir / lang / "audit.json").read_text(encoding="utf-8"))
+        audit = (json.loads((ROOT / args.splits_dir / lang / "audit.json").read_text(encoding="utf-8"))
+                 if to_english else {})
         L: dict = {
             "n_train": man["data"]["train"]["n_used"],
             "n_validation": man["data"]["validation"]["n_used"],

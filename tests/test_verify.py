@@ -19,3 +19,9 @@ def test_verify(tmp_path, monkeypatch, capsys):
     assert verify.verify_splits() == 0 and "not built" in capsys.readouterr().out
     good.write_bytes(gzip.compress(b"two"))
     assert verify.verify_splits() == 1
+
+
+def test_plain_files_are_hashed_too(tmp_path):
+    (tmp_path / "x.csv").write_bytes(b"one")
+    (tmp_path / "x.csv.gz").write_bytes(gzip.compress(b"one"))
+    assert verify.content_sha256(tmp_path / "x.csv") == verify.content_sha256(tmp_path / "x.csv.gz")

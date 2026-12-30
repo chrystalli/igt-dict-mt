@@ -25,7 +25,7 @@ from gloss_gemma import GLOTTOLOG_NAMES, nearest, split_on_oom  # noqa: E402
 
 from igt_dict_mt.data.examples import Example  # noqa: E402
 from igt_dict_mt.glosses import lexical_gloss  # noqa: E402
-from igt_dict_mt.io import read_jsonl  # noqa: E402
+from igt_dict_mt.io import read_jsonl, sha256_file, write_json  # noqa: E402
 from igt_dict_mt.lexicon import fold_of  # noqa: E402
 
 FOLDS = 10
@@ -97,12 +97,17 @@ def main() -> int:
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--gpu-memory-fraction", type=float, default=0.7)
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
     import torch
+    import transformers
     from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    if args.device.startswith("cuda") and args.gpu_memory_fraction:
+        torch.cuda.set_per_process_memory_fraction(args.gpu_memory_fraction, 0)
 
     rows = [json.loads(l) for l in args.items.open(encoding="utf-8")]
     if args.limit:
@@ -161,6 +166,17 @@ def main() -> int:
                                  "choices": choices, "fallback": p is None, "example_uids": r["example_uids"],
                                  "reply1": r["reply1"], "reply2": r.get("reply2")}, ensure_ascii=False) + "\n")
     n_fb = sum(r["parsed"] is None for r in rows)
+    write_json(args.out.with_suffix(".manifest.json"), {
+        "model": args.model, "weights": Path(args.weights).name if Path(args.weights).exists() else args.weights,
+        "language": lang_key, "direction": direction, "items": args.items.name, "items_sha256": sha256_file(args.items),
+        "examples_per_sentence": args.k, "folds": FOLDS, "system_prompt": SYSTEM[direction].format(lang=lang),
+        "retry_prompt": RETRY, "decoding": {"do_sample": False, "max_new_tokens": args.max_new_tokens,
+                                            "batch_size": args.batch_size},
+        "sentences": len(rows), "retried": sum("reply2" in r for r in rows), "fell_back_to_first": n_fb,
+        "output_sha256": sha256_file(args.out), "seconds": round(time.time() - t0, 1),
+        "transformers": transformers.__version__, "torch": torch.__version__,
+        "peak_gpu_memory_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2) if args.device.startswith("cuda") else None,
+    })
     print(f"done: {len(rows)} sentences, {n_fb} fell back to the ranking's first, {time.time() - t0:.0f} s")
     return 0
 

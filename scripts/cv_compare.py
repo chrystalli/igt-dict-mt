@@ -4,7 +4,7 @@ For each arm and seed, the test outputs of the k folds (``<grid prefix>_f<k>/<la
 joined into one test set, each sentence translated by the model that never trained on it, and scored with corpus
 chrF++. A comparison ``A-B`` is A minus B: per seed, and as the seed mean with a 95% CI from the paired bootstrap
 over the pooled sentences (1000 resamples, seed 12345, as scripts/silver_compare.py). ``supported``: all seeds
-agree in sign and the CI excludes 0; ``clears_bar``: supported and at least 10% of B's pooled mean. Per-fold
+agree in sign and the CI excludes 0; ``clears_bar``: supported and at least 7% of B's pooled mean. Per-fold
 differences (seed means) and per-fold validation scores are reported as description only.
 
     python scripts/cv_compare.py --language warlpiri --folds 5 \\

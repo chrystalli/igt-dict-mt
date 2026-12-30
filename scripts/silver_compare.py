@@ -14,7 +14,7 @@ only. An arm whose seeds live in more than one grid lists them with ``+`` (``gri
 seed 1 in a sweep, seeds 2-3 in a seeds grid); a seed complete in two of them is an error. Test and validation at ``--epoch`` (20, the fixed reading), chrF++ and BLEU per seed and mean; a comparison
 ``A-B`` is A minus B, per seed and on the seed-averaged paired bootstrap (1000 resamples, seed 12345, a fresh
 generator per language and split, as scripts/phase_report.py). ``supported``: all seeds agree in sign and the 95%
-CI excludes 0. ``clears_bar``: supported, and the gain is at least 10% of B's mean (the success bar).
+CI excludes 0. ``clears_bar``: supported, and the gain is at least 7% of B's mean (the success bar).
 """
 from __future__ import annotations
 

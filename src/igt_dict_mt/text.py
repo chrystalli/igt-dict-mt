@@ -112,6 +112,8 @@ def strict_reference(text: str) -> str:
 # not always balanced: ``(NF_Elic17``, ``(NF_Song17))``), everything goes; then any trailing parenthesised code: one
 # token that starts with a letter and holds a digit, possibly a range (``(PHL-Hunter:067-068)``, ``(ZF_Narr13)``).
 # Checked on every Palula and Fwe row: no cut starts inside the translation (the quotes it removes sit in notes).
+# A word-final apostrophe before a bracket would look the same (``the boys’ (older) house B2`` -> ``the boys``), so compare
+# ``translation`` with ``translation_raw`` before using ``strict_codes`` on another language.
 # Without a code, a closing quote followed only by bracketed groups (one level of nesting) is cut the same way: notes
 # such as Fwe ``…’ (Lit. ‘We woke up well.’)``, Ulwa ``…’ (o < TP o ‘or’)`` or ``…’ [elicited]``. Clarifications
 # ``[= the father]`` are the source's too, wherever they stand (strict cleaning would keep their words).
@@ -138,7 +140,9 @@ def drop_trailing_codes(text: str) -> str:
 # transcription and the segmented line before anything else; only the languages that list a rule are affected.
 # - bracket_labels: a linguist's constituent brackets and role labels (Palula ``[tíi]SBJ [bhootíi]DO``) -> ``tíi bhootíi``;
 # - zero_marks: the empty-slot symbol ``∅`` of an analysed line (Fwe ``o-∅-mbwá``);
-# - floating_tones: the floating high tone ``H``, a subscript in the source grammar (Fwe ``ba-hiHk-á̲``).
+# - floating_tones: the floating high tone ``H``, a subscript in the source grammar (Fwe ``ba-hiHk-á̲``). It removes every
+#   capital H. In Fwe all 772 stand inside a word and are tones; a language that also writes H as a letter needs
+#   another rule.
 SURFACE_RULES = ("bracket_labels", "zero_marks", "floating_tones")
 _BRACKET_LABEL_RE = re.compile(r"\][A-Z][A-Z0-9.]*|[\[\]]")
 

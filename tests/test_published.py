@@ -165,3 +165,28 @@ def test_notes_first_stem_rule_only_for_the_later_languages():
     senses = [{"Entry_ID": "u1", "Description": d}]
     assert PublishedDictionary(entries, senses, "ulwa").lookup("ndï") == "they"
     assert PublishedDictionary(entries, senses, "kalamang").lookup("ndï") == "they.(3pl.subject.pronoun"
+
+
+def test_gender_slot_is_found_by_its_neighbours():
+    from igt_dict_mt.published import _gender_slot
+    cases = {("ač--b-arqʼ-ij", "ač barqʼij"): 3,      # the word boundary is a space
+             ("ač--b-arqʼ-ij", "Ačbarqʼa"): 2,        # or nothing
+             ("a-b-alt-ij", "abaltij"): 1,
+             ("cːe-la--b-arqʼ-ij", "cːella barqʼa"): 7,
+             ("b-iχː-ij", "mabiχːit"): 2,             # a prefix the headword does not have
+             ("b-akʼ-ib-il", "dačʼibte"): 0,          # the plural marker, and a changed stem consonant
+             ("ca-b", "cab"): 2}                      # nothing after the marker
+    assert {c: _gender_slot(c[1], c[0]) for c in cases} == cases
+    assert _gender_slot("baltul", "a-b-alt-ij") is None  # the preverb is missing: another verb's form
+    assert _gender_slot("itul", "b-it-ij") is None     # the form has no marker
+    assert _gender_slot("umul", "um-ul") is None       # Morphology has none
+
+
+def test_sanzhi_negated_verb_does_not_take_the_plain_verbs_genders():
+    entries = [{"ID": "s1", "Headword": "abaltij", "Part_Of_Speech": "v", "Variant_Form": "",
+                "Morphology": "a-b-alt-ij", "Present_Tense": "baltul"},
+               {"ID": "s2", "Headword": "baltij", "Part_Of_Speech": "v", "Variant_Form": "",
+                "Morphology": "b-alt-ij", "Present_Tense": "baltul"}]
+    senses = [{"Entry_ID": "s1", "Description": "forbid"}, {"Entry_ID": "s2", "Description": "leave"}]
+    d = PublishedDictionary(entries, senses, "sanzhi")
+    assert d.lookup("awaltij") == "forbid" and d.lookup("waltul") == "leave"

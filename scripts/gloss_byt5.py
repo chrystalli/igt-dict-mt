@@ -3,7 +3,7 @@
 ``google/byt5-base`` (never trained on IGT) is fine-tuned on the gold analyses of the seed's sentences
 in PolyGloss's ``GLOSS(segment)`` format and prompt. Every seed sentence is shown twice, with its
 translation and with "Translation in English: None", so one model glosses both ways. 10% of the seed
-is held out for early stopping on loss. The model then glosses the other training sentences (with
+is held out for early stopping on loss, by whole duplicate groups, so no near-copy of a held-out sentence is fitted. The model then glosses the other training sentences (with
 their translation) and the validation and test sentences (with and without), and is not saved.
 
 Bytes are encoded and decoded directly: transformers 4.31's ``ByT5Tokenizer`` drops non-ASCII bytes
@@ -58,6 +58,24 @@ def seed_uids(train: list[Example], size: str) -> list[str]:
     return human_seeds(train, SEED_SIZES, seed=SEED_RNG)[int(size)]
 
 
+def hold_out(pairs: list, share: float = 0.1) -> tuple[list, list]:
+    """(dev, fit): whole duplicate groups, in the given order, until dev holds ``share`` of the pairs. Where no two
+    pairs share a group this is simply the first ``share`` of them."""
+    n_dev = max(1, round(share * len(pairs)))
+    held: set = set()
+    n = 0
+    for e, _ in pairs:
+        key = e.uid if e.group is None else e.group
+        if n >= n_dev:
+            break
+        if key not in held:
+            held.add(key)
+            n += sum((x.uid if x.group is None else x.group) == key for x, _ in pairs)
+    dev = [p for p in pairs if (p[0].uid if p[0].group is None else p[0].group) in held]
+    fit = [p for p in pairs if (p[0].uid if p[0].group is None else p[0].group) not in held]
+    return dev, fit
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--language", required=True, choices=["warlpiri", "japhug"])
@@ -100,8 +118,7 @@ def main() -> int:
             continue
         pairs.append((e, t))
     rng.shuffle(pairs)
-    n_dev = max(1, round(0.1 * len(pairs)))
-    dev, fit = pairs[:n_dev], pairs[n_dev:]
+    dev, fit = hold_out(pairs)
 
     def examples(rows):
         out = []

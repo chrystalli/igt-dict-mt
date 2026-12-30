@@ -45,10 +45,11 @@ Run from the repository root. Steps 1 to 4 give exactly our files.
 The last line once for each fold, `f1` to `f5`.
 
 **5. Word alignments** (phases 4c, 6b, 9) need [eflomal](https://github.com/robertostling/eflomal), which does not repeat
-exactly. See `scripts/align_eflomal.py`.
+exactly. It needs Linux: we ran it in WSL, in an environment of its own; on Linux, leave out the `wsl` in the command shown in
+`scripts/align_eflomal.py`.
 
 **6. Machine glosses** (phases 5a to 5c): `scripts/gloss_byt5.py`, `scripts/gloss_gemma.py` (a separate environment with
-transformers 5.5 or later) and `scripts/combine_glosses.py`, then `scripts/build_silver_splits.py`.
+transformers 5.5 or later, which the pinned 4.31 of `requirements.txt` cannot share) and `scripts/combine_glosses.py`, then `scripts/build_silver_splits.py`.
 
 **7. Bible languages** (phase 5a): the verse files of https://github.com/BibleNLP/ebible, then
 `scripts/focus2_polygloss.py` and `scripts/build_silver_splits.py focus2 --out-dir data/focus2_splits`. Beami and Kamano

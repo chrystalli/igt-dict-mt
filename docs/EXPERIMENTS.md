@@ -33,7 +33,8 @@ Each phase is one file in `configs/experiments/` and one command:
 | 9 | At most 800 pairs and no linguist: a dictionary from word alignments | c15, r15, r16 | 147 | H100 |
 | 10 | Word features added to the embeddings instead of written as text | e*, er* | 129 | H100 |
 
-Phase 8 trained nothing: it scores finished runs again with stricter intervals (`scripts/rescore_strict.py`).
+Phase 8 trained nothing: it scores finished runs again with stricter intervals (`scripts/rescore_strict.py`, which reads the
+runs listed in `configs/headline_comparisons.json` and skips comparisons whose runs you have not trained).
 
 ## Expected scores
 
@@ -66,5 +67,14 @@ The conditions are described in `src/igt_dict_mt/conditions.py`.
 - Some corpus rows are in another language, because the corpora file such examples under a paper's main language. We found
   52: 14 in Warlpiri, 12 in Palula, 10 in Japhug, 9 in Akan, 6 in Hausa and 1 in Fwe. Leaving them out of the test sets
   moves the relative gains by 0.1 to 0.3 percentage points (median).
+- `c12` against `c11` and `r12` against `r11` (phase 6b) change more than the number of candidates. The candidates are also
+  ranked differently, and `r12` skips more English function words (*have*, *will*, *who*, *up*), so read them as a comparison
+  of two whole inputs.
+- `c0` keeps the sentence's punctuation, while the inputs with glosses drop tokens that are only punctuation. `e0_words`
+  (phase 10) is the sentence without them and without glosses.
+- `scripts/build_dict_examples.py` keeps a dictionary example only if at least 15% of its English words are common ones
+  (*the*, *is*, *you*). This is meant to skip translations in other languages, but it also drops correct short ones ("Lie down
+  here."). It skipped 124 to 399 per language, 1,228 in all and mostly English, and kept 13,618. The filter is unchanged so that the training data stays
+  the same. No kept example has a translation that repeats or nearly repeats (90% similar) a validation or test translation.
 - Machine glosses (phases 5a to 5c) and word alignments (phase 9) come from tools that do not repeat exactly. If you make
   them again, `igt-dict-mt verify-splits` reports that they differ, and scores will differ a little.

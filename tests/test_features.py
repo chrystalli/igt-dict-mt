@@ -206,3 +206,13 @@ def test_rates_written_without_a_decimal_point_are_numbers():
 
     cfg = load_config(TrainConfig, [], ["feature_learning_rate=1e-2", "learning_rate=3e-4"])
     assert cfg.feature_learning_rate == 0.01 and cfg.learning_rate == 3e-4
+
+
+def test_save_model_is_refused_with_feature_embeddings():
+    from igt_dict_mt.config import TrainConfig
+    from igt_dict_mt.training import check_save_model
+    with pytest.raises(ValueError, match="save_model"):
+        check_save_model(TrainConfig(language="akan", condition="e2_gold_stems", save_model=True))
+    check_save_model(TrainConfig(language="akan", condition="e2_gold_stems"))
+    check_save_model(TrainConfig(language="akan", condition="e0_words", save_model=True))   # adds no feature layers
+    check_save_model(TrainConfig(language="akan", condition="c3_full_igt", save_model=True))

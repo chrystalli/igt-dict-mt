@@ -9,14 +9,16 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+from pathlib import Path
 
 from .paths import resolve
 
 
 def content_sha256(path) -> str:
     """Hash of the rows, whatever the order of their fields. ``gloss_source: gold`` is the default and may be absent."""
-    with gzip.open(path, "rb") as fh:
-        data = fh.read()
+    data = Path(path).read_bytes()
+    if str(path).endswith(".gz"):
+        data = gzip.decompress(data)
     if not str(path).endswith(".jsonl.gz"):
         return hashlib.sha256(data).hexdigest()
     h = hashlib.sha256()

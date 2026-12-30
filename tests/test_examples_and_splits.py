@@ -131,3 +131,16 @@ def test_doreco_text_assignment_rule():
         n = sum(v for t, v in sizes.items() if out[t] == s)
         assert 0.10 * total <= n <= 0.20 * total, (s, n)
     assert out == assign_texts(sizes, 42)
+
+
+def test_empty_gloss_lines_are_not_related(akan_examples):
+    from igt_dict_mt.data.splits import cross_split_pairs
+    apart = [e for e in akan_examples if ":x" in e.uid][:6]
+    splits = ["train", "train", "validation", "validation", "test", "test"]
+    for e in apart:
+        e.glosses = ""
+    assert cross_split_pairs(apart, splits, 0.9) == set()
+    assert audit_overlap(apart[:2], apart[4:])["exact_gloss"] == 0
+    apart[0].glosses, apart[4].glosses = "child  DEF", "Child DEF"      # the same line: case and spacing ignored
+    assert cross_split_pairs(apart, splits, 0.9) == {(4, 0)}
+    assert audit_overlap(apart[:2], apart[4:])["exact_gloss"] == 1

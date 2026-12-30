@@ -194,17 +194,12 @@ class PublishedDictionary:
 
     def _sanzhi_forms(self, e: dict, hw: str) -> None:
         """Listed paradigm forms and stems, with the gender slot (from ``Morphology``) varied over b/w/r/d."""
-        segs = (e.get("Morphology", "") or "").split("-")
-        slot = None
-        for i, s in enumerate(segs):
-            if s in GENDER:
-                slot = len("".join(segs[:i]))
-                break
+        morphology = e.get("Morphology", "") or ""
         listed = [hw] + [f.strip(" !") for col in ("Past_Tense", "Present_Tense", "Imperative_Form", "Plural_Form",
                                                    "Oblique_Form", "Genitive_Form")
                          for f in re.split(r"[;,]", e.get(col, "") or "") if f.strip()]
         for f in listed:
-            for v in _gender_variants(f, slot):
+            for v in _gender_variants(f, _gender_slot(f, morphology)):
                 k = key(v)
                 self.forms.setdefault(k, e["ID"])
                 stem = k[:-2] if (k.endswith("ij") and (e.get("Part_Of_Speech") or "").startswith("v")) else k
@@ -269,6 +264,41 @@ class PublishedDictionary:
                 for part in parts:
                     targets.setdefault(part, normalize(unicodedata.normalize("NFC", out)))
         return ReverseLexicon(targets)
+
+
+def _gender_slot(form: str, morphology: str) -> int | None:
+    """Where the gender marker of ``morphology`` (its first b/w/r/d segment) stands in ``form``, or None.
+
+    A listed form need not keep the letter offsets of ``Morphology``: a ``--`` word boundary may be a space
+    (``ač--b-arqʼ-ij``: ``ač barqʼij``) or nothing (``ačbarqʼib``), and sounds change where parts meet
+    (``cːe-la--b-arqʼ-ij``: ``cːella barqʼa``). So the marker is found by its neighbours: a gender letter counts if the
+    letters before it are those of ``Morphology``, or if the next two letters (or all there are) are. Spaces and hyphens
+    are ignored. The best match wins: same letters before, then most letters shared after, then nearest to the expected
+    place. A form without the preverb is left as listed: ``baltul``, given under ``a-b-alt-ij`` 'forbid', is the form of
+    ``b-alt-ij`` 'leave', so its other genders must not lead to 'forbid'.
+    """
+    segs = unify(morphology).lower().split("-")
+    i = next((i for i, s in enumerate(segs) if s in GENDER), None)
+    if i is None:
+        return None
+    before, after = "".join(segs[:i]), "".join(segs[i + 1:])
+    f, best = unify(form).lower(), None
+    for p, ch in enumerate(f):
+        if ch not in GENDER:
+            continue
+        pre, post = re.sub(r"[\s\-]", "", f[:p]), re.sub(r"[\s\-]", "", f[p + 1:])
+        shared = 0
+        while shared < min(len(after), len(post)) and post[shared] == after[shared]:
+            shared += 1
+        same_before = pre == before
+        if before and not pre:
+            continue  # the preverb is missing
+        if not same_before and (not after or shared < min(2, len(after))):
+            continue
+        score = (same_before, shared, -abs(len(pre) - len(before)))
+        if best is None or score > best[0]:
+            best = (score, p)
+    return best[1] if best else None
 
 
 def _gender_variants(form: str, slot: int | None) -> list[str]:

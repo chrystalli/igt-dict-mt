@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from typing import Callable, Iterable, Sequence
 
-from ..text import surface_key, translation_key
+from ..text import gloss_key, surface_key, translation_key
 from .examples import Example
 
 SPLITS = ("train", "validation", "test")
@@ -205,8 +205,8 @@ def audit_overlap(
         out[f"exact_{name}"] = sum(k in ref_set for k in probe_keys if k)
         out[f"near_{name}"] = _near_hits(ref_keys, probe_keys, fuzzy_threshold)
     # an empty gloss line (a corpus without glosses) matches nothing
-    ref_gloss = {e.glosses.lower() for e in reference if e.glosses.strip()}
-    out["exact_gloss"] = sum(e.glosses.lower() in ref_gloss for e in probe if e.glosses.strip())
+    ref_gloss = {gloss_key(e.glosses) for e in reference} - {""}
+    out["exact_gloss"] = sum(gloss_key(e.glosses) in ref_gloss for e in probe)
     ref_pairs = {(surface_key(e.surface), translation_key(e.translation)) for e in reference}
     out["exact_pair"] = sum((surface_key(e.surface), translation_key(e.translation)) in ref_pairs for e in probe)
     return out
@@ -245,9 +245,10 @@ def cross_split_pairs(examples: list[Example], splits: list[str], threshold: flo
             ref_keys = [keyfn(text_of(examples[i])) for i in ref_idx]
             for p, r in _near_pairs(ref_keys, probe_keys, threshold):
                 leaks.add((probe_idx[p], ref_idx[r]))
-        ref_gloss = {examples[i].glosses.lower(): i for i in ref_idx}
+        ref_gloss = {gloss_key(examples[i].glosses): i for i in ref_idx}
+        ref_gloss.pop("", None)  # an empty gloss line matches nothing, as in audit_overlap
         for i in probe_idx:
-            j = ref_gloss.get(examples[i].glosses.lower())
+            j = ref_gloss.get(gloss_key(examples[i].glosses))
             if j is not None:
                 leaks.add((i, j))
     return leaks

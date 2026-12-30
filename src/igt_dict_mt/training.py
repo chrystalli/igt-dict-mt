@@ -390,8 +390,8 @@ def _attach_inputs(cfg: TrainConfig, splits: dict[str, list[Example]], manifest:
         paths = sorted(glob.glob(str(resolve(cfg.choices)))) if cfg.choices else []
         if not paths:
             raise ValueError(f"{cfg.condition}: no choice files match choices={cfg.choices!r}")
-        manifest["gloss_source"] = ("one candidate per word chosen in context by a language model (igt_dict_mt.choose; "
-                                    "igt_dict_mt.choose) from c12's candidate lists; training inputs chosen with "
+        manifest["gloss_source"] = ("one candidate per word chosen in context by a language model "
+                                    "(scripts/choose_gemma.py; igt_dict_mt.choose) from c12's candidate lists; training inputs chosen with "
                                     "the other 10 folds' candidates and examples")
         manifest["dictionary"] = {"path": dict_dir, "choices_sha256": {Path(x).name: sha256_file(x) for x in paths},
                                   **attach_choices(splits, pub, paths, NEEDS_CHOICES[cfg.condition], folds=10)}
@@ -507,6 +507,14 @@ def _embedding_active(cfg: TrainConfig) -> bool:
     return cfg.condition in EMBEDDING and (uses_stems(cfg.condition) or uses_labels(cfg.condition))
 
 
+def check_save_model(cfg: TrainConfig) -> None:
+    """Refuse ``save_model`` where the saved model could not be used: the feature layers and their lookup table are not
+    part of a Hugging Face checkpoint, so it would load without them and ignore the features it was trained on."""
+    if cfg.save_model and _embedding_active(cfg):
+        raise ValueError(f"save_model is not supported for {cfg.condition}: its feature embeddings (igt_dict_mt.features) "
+                         "cannot be restored from a saved checkpoint")
+
+
 def _feature_trainer(wrapper, feature_learning_rate: float):
     """A Seq2SeqTrainer that hands each batch's features to the encoder wrapper and gives the new layers their own
     AdamW group (rate ``feature_learning_rate``, no weight decay, the same schedule); every other parameter is grouped
@@ -572,6 +580,7 @@ def run(cfg: TrainConfig) -> Path:
     from .evaluation import generate
 
     check_direction(cfg.condition, cfg.direction)
+    check_save_model(cfg)
     tgt_lang, new_lang_token = resolve_tgt_lang(cfg)
     cmap = resolve_char_map(cfg)
     run_id = cfg.resolved_run_id()
